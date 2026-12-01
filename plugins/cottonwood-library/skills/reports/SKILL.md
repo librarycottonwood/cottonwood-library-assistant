@@ -17,6 +17,7 @@ Use the `library_website_report` tool directly.
 - The last 24–48 hours may still be filling in.
 - If the previous period is zero, give both counts; don't invent a percentage.
 - No data recorded ≠ broken; a failed connection ≠ zero. Never report a failure as zero.
+- Givebutter sometimes blocks lookups for a few minutes ("Too Many Requests" or a security check). That is temporary and says nothing about donations or the donation form. Don't retry straight away: finish the other parts first, try once more at the end, and if it is still blocked say "Givebutter is busy right now; ask me again in a few minutes and I'll fill in the donation numbers." Never tell anyone to reconnect or sign in because of it.
 - Lead with the finding, then a few clear points.
 
 ## Givebutter
