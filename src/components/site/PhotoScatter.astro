@@ -1,7 +1,7 @@
 ---
 /**
  * @component PhotoScatter
- * Centered copy among six tilted, overlapping photos of different sizes, placed unevenly: a wide cluster on one side and a looser, taller drift on the other on desktop, and two different clusters above and below the copy on phones and tablets.
+ * Centered copy among six tilted, overlapping photos of different sizes, placed unevenly: a wide cluster on one side and a looser, taller drift on the other on desktop, and only the start cluster, above the copy, on phones and tablets.
  * @use One short invitation inside a Section (Support Us "Funded by our community") that should feel full of people. Pass three landscape (4:3) photos per side; each is cropped to its frame. Every photo needs real alt text.
  * @avoid Photos that must not be cropped, more than one per page, long text (keep it to a heading, a sentence or two and one button), or a Section that already has a title.
  * @example
@@ -15,7 +15,7 @@ import { refreshPhoto } from '../../content/photography';
 interface Props {
   /** Left of the copy on desktop (a tight cluster, sitting high), above it on phones. The second photo is the largest. */
   start: [LibraryImage, LibraryImage, LibraryImage];
-  /** Right of the copy on desktop (one big photo first, two drifting below), below it on phones. */
+  /** Right of the copy on desktop (one big photo first, two drifting below). Hidden on phones and tablets. */
   end: [LibraryImage, LibraryImage, LibraryImage];
 }
 const { start, end } = Astro.props;
@@ -47,14 +47,11 @@ const sizes = '(max-width: 63.99rem) 60vw, 30vw';
     box-shadow: var(--shadow-photo);
   }
   .scatter-side :global(.scatter-photo:nth-child(2)) { box-shadow: var(--shadow-photo-reverse); }
-  /* Phones: a loose cluster above the copy, a diagonal cascade below it. The two are deliberately not mirror images. */
+  /* Phones and tablets: one loose cluster above the copy and nothing below it, so the button ends the section. */
   .side-start :global(.scatter-photo:nth-child(1)) { grid-area: 1 / 1 / 5 / 6; transform: rotate(-5deg); }
   .side-start :global(.scatter-photo:nth-child(2)) { grid-area: 2 / 5 / 8 / 13; transform: rotate(2deg); z-index: 1; }
   .side-start :global(.scatter-photo:nth-child(3)) { grid-area: 5 / 2 / 8 / 6; transform: rotate(7deg); z-index: 2; }
-  .side-end { grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 12 / 9; }
-  .side-end :global(.scatter-photo:nth-child(1)) { grid-area: 3 / 5 / 9 / 13; transform: rotate(4deg); z-index: 1; }
-  .side-end :global(.scatter-photo:nth-child(2)) { grid-area: 1 / 2 / 5 / 7; transform: rotate(-3deg); }
-  .side-end :global(.scatter-photo:nth-child(3)) { grid-area: 6 / 1 / 10 / 6; transform: rotate(-8deg); z-index: 2; }
+  .side-end { display: none; }
   @media (min-width: 64rem) {
     /* Desktop: uneven on purpose. The left side is wider, a tight overlapping cluster that sits high; the right side is
        narrower and taller, one big photo with the other two drifting below it. Each tilts its own way, and a clear
@@ -63,7 +60,7 @@ const sizes = '(max-width: 63.99rem) 60vw, 30vw';
     .scatter-side { grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: 36rem; }
     .side-start { grid-column: 1; grid-row: 1; justify-self: end; align-self: start; grid-template-rows: repeat(18, minmax(0, 1fr)); aspect-ratio: 12 / 18; }
     .scatter-copy { grid-column: 2; grid-row: 1; }
-    .side-end { grid-column: 3; grid-row: 1; justify-self: start; align-self: end; grid-template-rows: repeat(21, minmax(0, 1fr)); aspect-ratio: 12 / 21; }
+    .side-end { display: grid; grid-column: 3; grid-row: 1; justify-self: start; align-self: end; grid-template-rows: repeat(21, minmax(0, 1fr)); aspect-ratio: 12 / 21; }
     .side-start :global(.scatter-photo:nth-child(1)) { grid-area: 1 / 4 / 8 / 13; transform: rotate(-6deg); }
     .side-start :global(.scatter-photo:nth-child(2)) { grid-area: 6 / 1 / 14 / 11; transform: rotate(2deg); }
     .side-start :global(.scatter-photo:nth-child(3)) { grid-area: 13 / 6 / 19 / 13; transform: rotate(9deg); }
