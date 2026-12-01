@@ -5,7 +5,7 @@ import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {inputContext, checkApproval, checkPreviewRun, checkFileInventory, verifyHosted, previousStage, promoteWithRollback, checkHosting, checkTrigger, validate, revisionDigest, deploy, ensureLiveProject} from './cms-publishing.mjs';
+import {inputContext, checkApproval, checkPreviewRun, checkFileInventory, verifyHosted, previousStage, promoteWithRollback, waitForHosted, failureCause, checkHosting, checkTrigger, validate, revisionDigest, deploy, ensureLiveProject} from './cms-publishing.mjs';
 import {inventory, digestOf} from './release.mjs';
 
 const source = 'a'.repeat(40), content = 'b'.repeat(64), release = 'c'.repeat(64);
@@ -247,4 +247,24 @@ test('live project setup creates only the expected library project and confirms 
   assert.equal((await ensureLiveProject(hostingCredentials, {fetcher})).created, false);
   await assert.rejects(ensureLiveProject(hostingCredentials, {fetcher: async (value, options) => options.method === 'POST' ?
     Response.json({...hostingProject, result: {...hostingProject.result, subdomain: 'cottonwood-library-4x2.pages.dev', domains: ['cottonwood-library-4x2.pages.dev']}}) : new Response('missing', {status: 404})}), /live hosting project must be/);
+});
+
+test('the live check waits for slow hosting instead of rolling back a good save', async () => {
+  let calls = 0;
+  await waitForHosted('stage', 'https://example.invalid', {attempts: 5, pause: 0, verify: async () => {if (++calls < 4) throw Error('The hosted website differs from the checked release.');}});
+  assert.equal(calls, 4);
+  calls = 0;
+  await assert.rejects(waitForHosted('stage', 'https://example.invalid', {attempts: 3, pause: 0, verify: async () => {calls++; throw Error('The hosted website differs from the checked release.');}}), /differs/);
+  assert.equal(calls, 3);
+});
+
+test('a failed live update records which step failed without leaking a tool error', async () => {
+  const slow = await promoteWithRollback({stage: 'next', previous: null, operation: {}, deployer: async () => {}, verifier: async () => {throw Error('The hosted website differs from the checked release.');}});
+  assert.equal(slow.cause, 'check: The hosted website differs from the checked release.');
+  let first = true;
+  const upload = await promoteWithRollback({stage: 'next', previous: {stage: 'old', operation: {}}, operation: {},
+    deployer: async () => {if (first) {first = false; throw Error('Command failed: wrangler pages deploy --token secret-value');}}, verifier: async () => {}});
+  assert.equal(upload.rollback, 'restored_verified');
+  assert.equal(upload.cause, 'upload: the hosting upload command failed.');
+  assert.equal(failureCause('check', Object.assign(Error('x'), {name: 'TimeoutError'})), 'check: the hosting service did not answer in time.');
 });

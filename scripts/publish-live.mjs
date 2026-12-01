@@ -163,7 +163,7 @@ async function publish(operation,reviewed,pr,mainSha,env) {
     const result=await promoteWithRollback({stage,previous:rollback?{stage:rollback,operation:previousOperation}:null,operation,
       deployer:(folder,version)=>deploy(folder,LIVE_BRANCH,version,env),verifier:folder=>waitForHosted(folder,LIVE_ORIGIN)});
     await writeJson('output/cms/publish-result.json',{...result,sourceSha:operation.sourceSha,mergedSourceSha:mainSha,pullRequest:pr.number,releaseDigest:operation.releaseDigest,websiteUrl:LIVE_ORIGIN});
-    if(result.status!=='deployed_verified')fail(result.summary);
+    if(result.status!=='deployed_verified'){if(result.cause)console.error('Cause for the assistant: '+result.cause);fail(result.summary);}
     // Record the verified source release in the existing CMS ledger. This endpoint
     // has no deployment capability and cannot grant approval for another release.
     const recorded=await fetch(`${env.CMS_PUBLISHER_ORIGIN}/source-release`,{method:'POST',headers:{Authorization:`Bearer ${env.CMS_WORKFLOW_TOKEN}`,'Content-Type':'application/json'},body:JSON.stringify({mergedSourceSha:mainSha,sourceSha:operation.sourceSha,operationId:operation.operationId,contentDigest:operation.contentDigest,revisionDigest:operation.revisionDigest,releaseDigest:operation.releaseDigest,previewRunId:operation.previewRunId,previewUrl:operation.previewUrl}),redirect:'error',signal:AbortSignal.timeout(30000)});

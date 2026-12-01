@@ -259,13 +259,28 @@ export async function verifyHosted(stage, base, options = {}) {
   }
 }
 
-export async function waitForHosted(stage, base) {
-  for (let attempt = 0; attempt < 8; attempt++) {
-    try {await verifyHosted(stage, base); return;} catch (error) {
-      if (attempt === 7) throw error;
-      await new Promise(resolve => setTimeout(resolve, 5000));
+/**
+ * Hosting can take a few minutes to serve a new version everywhere. Giving up early rolls back a good
+ * save and leaves a non-technical volunteer to redo it, so wait about four minutes before failing.
+ */
+export async function waitForHosted(stage, base, {attempts = 24, pause = 10000, verify = verifyHosted} = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {await verify(stage, base); return;} catch (error) {
+      if (attempt >= attempts) throw error;
+      await new Promise(resolve => setTimeout(resolve, pause));
     }
   }
+}
+
+/** Our own check messages are safe to record; anything else (a tool's raw error) is summarized. */
+const KNOWN_FAILURES = ['The hosted website differs from the checked release.', 'A hosted website asset could not be checked.',
+  'Hosted asset redirected outside its checked website.', 'Hosted asset exceeds the verification limit.', 'Hosted asset redirected too many times.',
+  'The upload returned no immutable hosting URL.'];
+export function failureCause(step, error) {
+  const message = String(error?.message || '');
+  if (KNOWN_FAILURES.includes(message)) return `${step}: ${message}`;
+  if (error?.name === 'TimeoutError' || error?.name === 'AbortError' || /fetch failed|ETIMEDOUT|ECONNRESET/.test(message)) return `${step}: the hosting service did not answer in time.`;
+  return `${step}: ${step === 'upload' ? 'the hosting upload command failed.' : 'an unexpected error.'}`;
 }
 
 export async function stageRelease(operation) {
@@ -355,18 +370,22 @@ export async function previousStage(previous, {root = process.cwd(), fetcher = f
 
 /** Isolated for fault-injection tests; production uses actual hosting CLI + HTTP reads. */
 export async function promoteWithRollback({stage, previous, operation, deployer, verifier}) {
+  let step = 'upload';
   try {
     await deployer(stage, operation);
+    step = 'check';
     await verifier(stage);
     return {status: 'deployed_verified', rollback: 'not_needed'};
-  } catch {
-    if (!previous) return {status: 'deploy_failed', rollback: 'no_previous_verified_live', summary: 'The first live website update could not be verified.'};
+  } catch (error) {
+    // Keep why it failed: without it nobody can tell a slow host from a bad upload.
+    const cause = failureCause(step, error);
+    if (!previous) return {status: 'deploy_failed', rollback: 'no_previous_verified_live', cause, summary: 'The first live website update could not be verified.'};
     try {
       await deployer(previous.stage, previous.operation);
       await verifier(previous.stage);
-      return {status: 'deploy_failed', rollback: 'restored_verified', summary: 'The update could not be verified. The earlier checked live website was restored and verified.'};
+      return {status: 'deploy_failed', rollback: 'restored_verified', cause, summary: 'The update could not be verified. The earlier checked live website was restored and verified.'};
     } catch {
-      return {status: 'deploy_failed', rollback: 'restoration_not_verified', summary: 'The update and automatic restoration could not be verified. The live website needs technical attention; no successful update is claimed.'};
+      return {status: 'deploy_failed', rollback: 'restoration_not_verified', cause, summary: 'The update and automatic restoration could not be verified. The live website needs technical attention; no successful update is claimed.'};
     }
   }
 }
@@ -392,7 +411,7 @@ async function publish(operation, context, env) {
       contentDigest: operation.contentDigest, releaseDigest: operation.releaseDigest, websiteUrl: LIVE_ORIGIN,
       scope: 'Actual hosted live website checks.'});
     await output({publish_status: result.status, rollback_status: result.rollback});
-    if (result.status !== 'deployed_verified') fail(result.summary || 'The approved live website update could not be verified.');
+    if (result.status !== 'deployed_verified') {if (result.cause) console.error('Cause for the assistant: ' + result.cause); fail(result.summary || 'The approved live website update could not be verified.');}
     return result;
   } finally {await rm(stage, {recursive: true, force: true}); if (rollback) await rm(rollback, {recursive: true, force: true});}
 }
