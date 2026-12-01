@@ -908,8 +908,8 @@ interface Props {
   leaf?: 'sprig' | 'pair' | 'branch';
   /** id for the heading; the section is labelled by it. */
   headingId?: string;
-  /** center: heading and items centered (default). start: left-aligned. start-wide: left-aligned from 64rem; on phones and tablets the heading is centered while the content stays left (About Us "We are here for you!"). */
-  align?: 'center' | 'start' | 'start-wide';
+  /** center: heading and items centered (default). start: left-aligned. */
+  align?: 'center' | 'start';
   /** content: up to 1520px (default). full: the whole width inside the page inset (Figma About Us gallery). article: 1120px (an event's text, a news list). text: a 920px column for FAQs and articles. copy: a 622px column. */
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
