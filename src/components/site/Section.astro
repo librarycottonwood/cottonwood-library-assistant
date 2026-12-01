@@ -23,8 +23,8 @@ interface Props {
   leaf?: 'sprig' | 'pair' | 'branch';
   /** id for the heading; the section is labelled by it. */
   headingId?: string;
-  /** center: heading and items centered (default). start: left-aligned. start-wide: left-aligned from 64rem; on phones and tablets the heading is centered while the content stays left (About Us "We are here for you!"). */
-  align?: 'center' | 'start' | 'start-wide';
+  /** center: heading and items centered (default). start: left-aligned. */
+  align?: 'center' | 'start';
   /** content: up to 1520px (default). full: the whole width inside the page inset (Figma About Us gallery). article: 1120px (an event's text, a news list). text: a 920px column for FAQs and articles. copy: a 622px column. */
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
@@ -60,11 +60,7 @@ const { title, illustration, leaf, headingId, align = 'center', width = 'content
   .width-text { width: 100%; }
   .align-center { align-items: center; }
   .align-center > :global(:is(h2, p)) { text-align: center; }
-  .align-start, .align-start-wide { align-items: flex-start; }
-  /* Phones and tablets: a centered heading over left-aligned body text, like the page's other section headings. */
-  @media (max-width: 63.99rem) {
-    .align-start-wide > :global(h2) { align-self: center; text-align: center; }
-  }
+  .align-start { align-items: flex-start; }
   .illustrated-heading { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); width: 100%; }
   .leaf-heading { gap: var(--space-xs); }
   .illustrated-heading :global(h2) { min-width: 0; text-align: center; }
