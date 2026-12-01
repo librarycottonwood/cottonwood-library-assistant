@@ -203,7 +203,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [Section](#section) | One full-width band of the page: page-edge inset, vertical rhythm, an optional heading, and its content stacked below. |
 | [SectionIndex](#sectionindex) | Links that track the section currently being read. |
 | [SideNavigation](#sidenavigation) | Grouped navigation with one shared selected state. |
-| [Signature](#signature) | A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!"). Centered on phones and tablets, left-aligned from 64rem. |
+| [Signature](#signature) | A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!"). |
 | [Split](#split) | A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale-indigo panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services). |
 | [Stack](#stack) | Puts children in a column (or a row) with one of the 5 gaps between them. |
 | [Surface](#surface) | Shared quiet surface for cards and examples, with consistent padding and corners. |
@@ -908,8 +908,8 @@ interface Props {
   leaf?: 'sprig' | 'pair' | 'branch';
   /** id for the heading; the section is labelled by it. */
   headingId?: string;
-  /** center: heading and items centered (default). start: left-aligned. start-wide: left-aligned from 64rem; on phones and tablets the heading is centered while the content stays left (About Us "We are here for you!"). */
-  align?: 'center' | 'start' | 'start-wide';
+  /** center: heading and items centered (default). start: left-aligned. */
+  align?: 'center' | 'start';
   /** content: up to 1520px (default). full: the whole width inside the page inset (Figma About Us gallery). article: 1120px (an event's text, a news list). text: a 920px column for FAQs and articles. copy: a 622px column. */
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
@@ -959,7 +959,7 @@ interface Props { label: string; }
 
 ### Signature
 
-`src/components/site/Signature.astro` — A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!"). Centered on phones and tablets, left-aligned from 64rem.
+`src/components/site/Signature.astro` — A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!").
 
 - **Use for:** The end of a long text such as the About Us story, inside the same Section as the Prose, before its Donate button.
 - **Don't use for:** Page headers or footers (they have their own logo), or more than one per page.
