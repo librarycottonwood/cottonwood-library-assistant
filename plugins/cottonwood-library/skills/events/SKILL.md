@@ -35,3 +35,7 @@ All times are Pacific. Write a short one-line summary yourself. Preview and ask 
   - Within a week: also offer a banner (notices skill) and a social post.
 
 Past events drop off the upcoming list on their own; there's no need to remove them.
+
+## The big spot at the top
+
+The home page and Events & News show the next upcoming event in a big photo spot at the top. When it ends, it comes down by itself. With no event coming up, Events & News shows the newest news post there instead (labeled "Latest news"), and the home page leaves the spot out. A later event moves into the spot at the next website save. Past events keep their own pages, but there's no list of them on the site.
