@@ -1,7 +1,7 @@
 ---
 /**
  * @component Signature
- * A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!").
+ * A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!"). Centered on phones and tablets, left-aligned from 64rem.
  * @use The end of a long text such as the About Us story, inside the same Section as the Prose, before its Donate button.
  * @avoid Page headers or footers (they have their own logo), or more than one per page.
  * @example
@@ -24,6 +24,12 @@ const { handwritten = false } = Astro.props;
 <style>
   .signature { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); min-width: 0; width: 100%; }
   .signature > :global(.text) { max-width: 100%; }
+  /* Phones and tablets: the sign-off closes the page centered; from 64rem it lines up with the text above it. */
+  @media (max-width: 63.99rem) {
+    .signature { align-items: center; }
+    .signature > :global(.text) { text-align: center; }
+    .signature-mark { justify-content: center; }
+  }
   .signature-mark { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); max-width: 100%; margin: 0; font-size: var(--fluid-body); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
   .signature-mark > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   /* Figma: 77 × 71. */
