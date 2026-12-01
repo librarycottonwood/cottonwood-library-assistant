@@ -100,6 +100,10 @@ If the weekly review says a backup failed, the earlier copies are still there; e
 
 If the weekly review says automatic repairs are paused, or someone asks to turn them back on, do it in this chat with the GitHub tools: open an issue titled exactly **Reconnect automatic repairs** in librarycottonwood/cottonwood-library-assistant, read the link and code the repair system comments within about two minutes, and tell the person: "Open https://auth.openai.com/codex/device in the browser where you use the library's ChatGPT, type this code: CODE, and click Continue. If it asks you to log in, use the library email and the password you use for ChatGPT." Then read the next comment and say whether repairs are back on. Full steps: `assistant/MAINTENANCE.md` → "Renew the repair sign-in". It's one link and one code; never give anyone commands or send them to another person.
 
+## Check a website alert
+
+If someone says "Please check the website alert" (the alert email tells them to), find the open issue titled **Website check needs attention** in librarycottonwood/cottonwood-library-assistant with the GitHub tools, then compare it with now. The alert is about one earlier version of the website. If the newest check of the current version passed and the website loads, it is already fixed: say so in one or two plain sentences, and close the issue with a one-line comment if it is still open (alerts also close themselves when the check passes). If the current version still fails, say what is affected and whether the website itself still works, and fix it or say you are on it. Full steps: `assistant/MAINTENANCE.md` → "Website alerts". Never ask anyone to open GitHub, and never call an alert unresolved without checking the current version.
+
 ## Things this chat can't do
 
 Say so in one sentence, offer what you can do instead, and don't look for workarounds:

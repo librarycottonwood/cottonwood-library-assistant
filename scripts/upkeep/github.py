@@ -23,6 +23,42 @@ def output(name, value):
     with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
         f.write(f'{name}={value}\n')
 
+ALERT_TITLE = 'Website check needs attention'
+ALERT_MARK = '<!-- library-upkeep:'
+
+def open_alerts(call):
+    """Open website alerts this worker raised (never pull requests or anyone else's issues)."""
+    return [i for i in call('/issues?state=open&per_page=100')
+            if ALERT_MARK in (i.get('body') or '') and 'pull_request' not in i]
+
+def raise_alert(call, source, run_url):
+    """Keep exactly one open alert, pointing at the current website version."""
+    if call('/git/ref/heads/main')['object']['sha'] != source:
+        return None  # A newer website version has superseded this finding.
+    marker = ALERT_MARK + source + ' -->'
+    body = ("The website check found a problem I couldn't safely repair. [Open your library assistant](https://chatgpt.com/) and say: Please check the website alert.\n\n"
+            "[Details for the assistant](" + run_url + ")\n\n" + marker)
+    existing = open_alerts(call)
+    if not existing:
+        return call('/issues', 'POST', {'title': ALERT_TITLE, 'body': body, 'assignees': ['librarycottonwood']})['html_url']
+    if marker not in existing[0]['body']:
+        call('/issues/' + str(existing[0]['number']), 'PATCH', {'body': body})
+    return existing[0]['html_url']
+
+def clear_alerts(call, source):
+    """The current website version passed its check, so every open alert is over.
+
+    Nobody at the library opens GitHub, so alerts must close on their own."""
+    if call('/git/ref/heads/main')['object']['sha'] != source:
+        return []  # Wait for the check of the newest version.
+    closed = []
+    for issue in open_alerts(call):
+        number = str(issue['number'])
+        call('/issues/' + number + '/comments', 'POST', {'body': 'The website check passes again, so this is resolved. Nothing more is needed.'})
+        call('/issues/' + number, 'PATCH', {'state': 'closed', 'state_reason': 'completed'})
+        closed.append(issue['number'])
+    return closed
+
 def allowed(path):
     # The combined connector has a private publishing service binding. Every module
     # in that Worker shares its runtime authority, so none is auto-repairable.
@@ -120,15 +156,10 @@ elif mode == 'finish':
         api('/actions/workflows/check.yml/dispatches','POST',{'ref':'main'})
 
 elif mode == 'alert':
-    source = sys.argv[2]
-    if api('/git/ref/heads/main')['object']['sha'] != source:
-        sys.exit(0)  # A newer website version has superseded this finding.
-    marker = '<!-- library-upkeep:' + source + ' -->'
-    issues = api('/issues?state=open&per_page=100')
-    if not any(marker in (i.get('body') or '') for i in issues):
-        url = 'https://github.com/' + REPO + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
-        issue = api('/issues', 'POST', {
-            'title': 'Website check needs attention',
-            'body': "The website check found a problem I couldn't safely repair. [Open your library assistant](https://chatgpt.com/) and say: Please check the website alert.\n\n[Details for the assistant](" + url + ")\n\n" + marker,
-            'assignees': ['librarycottonwood']})
-        print(issue['html_url'])
+    url = raise_alert(api, sys.argv[2], 'https://github.com/' + REPO + '/actions/runs/' + os.environ['GITHUB_RUN_ID'])
+    if url:
+        print(url)
+
+elif mode == 'clear':
+    for number in clear_alerts(api, sys.argv[2]):
+        print('Closed website alert #' + str(number))

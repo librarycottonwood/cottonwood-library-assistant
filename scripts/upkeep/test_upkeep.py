@@ -154,3 +154,52 @@ class ReconnectTests(unittest.TestCase):
         out = 'Enter this one-time code \x1b[90m(expires in 15 minutes)\x1b[0m\n   \x1b[94mGQW2-93XTT\x1b[0m\n'
         self.assertEqual(self.reconnect.find_code(out), 'GQW2-93XTT')
         self.assertIsNone(self.reconnect.find_code('Welcome to Codex [v0.167.1]'))
+
+
+class WebsiteAlertTests(unittest.TestCase):
+    """Nobody at the library opens GitHub, so website alerts must open once and close on their own."""
+    def setUp(self):
+        os.environ.setdefault('GITHUB_REPOSITORY', 'librarycottonwood/cottonwood-library-assistant')
+        spec = importlib.util.spec_from_file_location('upkeep_github', Path(__file__).with_name('github.py'))
+        self.github = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.github)
+        self.main = 'b' * 40
+        self.issues = []
+        self.calls = []
+    def call(self, path, method='GET', data=None):
+        self.calls.append((method, path, data))
+        if path == '/git/ref/heads/main':
+            return {'object': {'sha': self.main}}
+        if method == 'GET':
+            return self.issues
+        return {'html_url': 'https://github.example/issues/9'}
+    def alert(self, number, sha):
+        return {'number': number, 'html_url': f'https://github.example/issues/{number}',
+                'body': 'Problem.\n\n' + self.github.ALERT_MARK + sha + ' -->'}
+    def writes(self):
+        return [(method, path) for method, path, _ in self.calls if method != 'GET']
+    def test_a_passing_check_closes_every_open_alert_with_a_plain_note(self):
+        self.issues = [self.alert(149, 'a' * 40), {'number': 7, 'body': 'Someone else wrote this.'},
+                       {**self.alert(8, 'a' * 40), 'pull_request': {}}]
+        self.assertEqual(self.github.clear_alerts(self.call, self.main), [149])
+        self.assertEqual(self.writes(), [('POST', '/issues/149/comments'), ('PATCH', '/issues/149')])
+        self.assertEqual(self.calls[-1][2]['state'], 'closed')
+        self.assertNotIn('GitHub', self.calls[-2][2]['body'])
+    def test_a_passing_check_of_an_older_version_closes_nothing(self):
+        self.issues = [self.alert(149, 'a' * 40)]
+        self.assertEqual(self.github.clear_alerts(self.call, 'a' * 40), [])
+        self.assertEqual(self.writes(), [])
+    def test_a_new_failure_reuses_the_open_alert_instead_of_adding_another(self):
+        self.issues = [self.alert(149, 'a' * 40)]
+        self.assertEqual(self.github.raise_alert(self.call, self.main, 'https://github.example/run'), 'https://github.example/issues/149')
+        self.assertEqual(self.writes(), [('PATCH', '/issues/149')])
+        self.assertIn(self.github.ALERT_MARK + self.main, self.calls[-1][2]['body'])
+    def test_the_same_failure_is_not_reported_twice_and_a_superseded_one_not_at_all(self):
+        self.issues = [self.alert(149, self.main)]
+        self.github.raise_alert(self.call, self.main, 'https://github.example/run')
+        self.assertIsNone(self.github.raise_alert(self.call, 'a' * 40, 'https://github.example/run'))
+        self.assertEqual(self.writes(), [])
+    def test_the_first_failure_opens_one_alert_for_the_library_account(self):
+        self.assertEqual(self.github.raise_alert(self.call, self.main, 'https://github.example/run'), 'https://github.example/issues/9')
+        self.assertEqual(self.writes(), [('POST', '/issues')])
+        self.assertEqual(self.calls[-1][2]['assignees'], ['librarycottonwood'])

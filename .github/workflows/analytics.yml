@@ -85,14 +85,18 @@ jobs:
               except urllib.error.HTTPError as error:
                   if error.code!=404: raise
               api(path,'PUT',body)
+          marker='<!-- library-analytics-connection -->'
+          issues=api('/issues?state=open&per_page=100')
+          matching=next((i for i in issues if marker in (i.get('body') or '') and 'pull_request' not in i),None)
           if report['result']!='success':
-              marker='<!-- library-analytics-connection -->'
-              issues=api('/issues?state=open&per_page=100')
-              matching=next((i for i in issues if marker in (i.get('body') or '') and 'pull_request' not in i),None)
               explanation=(human['step']+('\n\n[Open the required account step]('+human['url']+')' if human.get('url') else '')) if human else 'The assistant should inspect this failed check before proposing a fix. No account change was attempted.'
               body='The visitor reports need attention.\n\n'+explanation+'\n\n[Check details]('+report['runUrl']+')\n\n'+marker
               if matching:
                   api('/issues/'+str(matching['number']),'PATCH',{'body':body})
               else:
                   api('/issues','POST',{'title':'Library visitor reports need attention','body':body,'assignees':['librarycottonwood']})
+          elif matching:
+              # Nobody at the library opens GitHub; a working check closes its own alert.
+              api('/issues/'+str(matching['number'])+'/comments','POST',{'body':'The visitor reports are working again, so this is resolved. Nothing more is needed.'})
+              api('/issues/'+str(matching['number']),'PATCH',{'state':'closed','state_reason':'completed'})
           PY
