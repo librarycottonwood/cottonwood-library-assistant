@@ -46,6 +46,15 @@ Every Sunday, `sanity-backup.yml` saves a copy of everything in Sanity (events, 
   2. To put back deleted records only: the same command with `production --missing`. To also turn changed records back to the backup's version: `production --replace` (records added after the backup stay). Do this only with the board's approval, then save a website change so the live website is rebuilt from the restored content.
 - **If it fails:** the weekly review reports a missing backup. The earlier copies are still there. Usual causes are Sanity being unreachable or a picture that will not download; run it again by hand, and if it keeps failing, treat it as reviewed technical work.
 
+## Website alerts
+
+When a website check fails and automatic repair can't fix it, an issue titled **Website check needs attention** is opened and the library gets an email telling them to say "Please check the website alert" to the assistant. Nobody at the library opens GitHub, so an alert never waits for a person:
+
+- **It closes itself.** As soon as the newest main version passes **Verify library website**, `upkeep.yml` (`clear` job) comments that the check passes again and closes the issue. A new failure reuses the open alert instead of adding another. **Library visitor reports need attention** and **Library connection needs renewing** close the same way when their daily check passes.
+- **Compare the alert with now.** An alert describes one earlier version of the website. Before calling anything broken, read the newest **Verify library website** result for current main (`maintenance-reports/.library-checks/<current-main-SHA>.json`) and open the live website. If current main passes and the website loads, the alert is over: say in one or two plain sentences what happened and that it is fixed, and if the issue is still open, close it yourself with a one-line plain comment.
+- **If current main still fails,** say what is affected and whether the live website still works (it keeps showing the last checked version), then fix it as reviewed work. Leave the issue open; it closes when the check passes.
+- Never ask anyone to open, read or close an issue, and never call an alert unresolved without checking the current version.
+
 ## Renew the repair sign-in
 
 The repair worker uses the library ChatGPT account. Its weekly run keeps that sign-in fresh. A password change or a sign-out from every device revokes it; then the weekly run fails and automatic repairs pause (the website keeps working). The library assistant reconnects it in the chat. Nobody needs a terminal, and never send this to a board member or volunteer outside the chat:
