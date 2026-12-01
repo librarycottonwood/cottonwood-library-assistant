@@ -21,6 +21,10 @@ Then write it yourself: a clear title, a one-line summary, two or three short pa
 
 Same wizard, starting with "Which event was it?" If the event is on the site, link the recap to it. Lead with the photos and a thank-you to volunteers and attendees.
 
+## Where posts show
+
+The newest posts appear under Latest News on Events & News and the home page. When no event is coming up, the newest post also fills the big spot at the top of Events & News, labeled "Latest news", until an upcoming event is saved. A post without its own photo borrows a library photo.
+
 ## Edit or remove
 
 - **Fix a post:** find it by title or topic, confirm which one if there's any doubt ("The October book sale post?"), make the change, preview, save.
