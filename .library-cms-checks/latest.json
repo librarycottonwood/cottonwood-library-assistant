@@ -1,31 +1,31 @@
 {
-  "sourceSha": "b3f05c7a043234cf7d91eef7b2ad4b0c9a7d0c84",
-  "checkedAt": "2026-12-01T22:53:23.936933+00:00",
+  "sourceSha": "b53a7f16e0451c78ba2b651a4d69919f13bc2b53",
+  "checkedAt": "2026-12-01T23:17:43.766506+00:00",
   "result": "success",
   "scope": "Separate CMS content/publisher check; skipped until library account setup. No private token or CMS document export.",
   "report": {
-    "sourceSha": "b3f05c7a043234cf7d91eef7b2ad4b0c9a7d0c84",
-    "checkedAt": "2026-12-01T22:53:13.004Z",
+    "sourceSha": "b53a7f16e0451c78ba2b651a4d69919f13bc2b53",
+    "checkedAt": "2026-12-01T23:17:28.325Z",
     "result": "published_content_and_publisher_checked",
     "contentRead": true,
     "render": true,
     "publisher": true,
     "livePublishingVerified": false,
     "scope": "Read actual published content, build its frozen snapshot, check publisher status, and reconcile missed deliveries into pending previews. No content mutation, approval, deployment, or ChatGPT tool check; publication evidence remains per operation.",
-    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/46763732237"
+    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/46767832981"
   },
   "publisher": {
-    "sourceSha": "b3f05c7a043234cf7d91eef7b2ad4b0c9a7d0c84",
-    "checkedAt": "2026-12-01T22:53:12.951Z",
+    "sourceSha": "b53a7f16e0451c78ba2b651a4d69919f13bc2b53",
+    "checkedAt": "2026-12-01T23:17:28.256Z",
     "result": "checked",
     "hostedVerified": true,
     "lastVerified": {
-      "operationId": "0039f0e4-809d-431a-a09c-f0ba7b5a1166",
-      "sourceSha": "ec237c35ef563e3094cd5d8111292d1f5fabebd5",
+      "operationId": "5ec5ccb7-ad94-47e6-a3ce-c91cdc680fb9",
+      "sourceSha": "f52aeee888258d130a75ed2bc9dd7767cbcea551",
       "contentDigest": "60d0cab20394e5597fee96a781ce64649dab1cf38d1d80574845504bb8900f51",
-      "releaseDigest": "ce02f1ffd84d66534fe3ec87018a37b8e41c1ddac120bc64c57548a79083316d",
+      "releaseDigest": "924156c44797792471afc2350d1426c16628673f62657ca7598cb78cf9183357",
       "websiteUrl": "https://cottonwood-library.pages.dev",
-      "verifiedAt": "2026-12-01T22:17:35.196Z"
+      "verifiedAt": "2026-12-01T22:55:46.581Z"
     },
     "reconciliation": {
       "status": "preview_queued",
@@ -33,8 +33,16 @@
     },
     "operations": [
       {
-        "id": "fa374381-5d86-4145-bb09-25e45aba20a2",
+        "id": "4f9e1f95-821a-4584-b39a-60113dc6784f",
         "status": "preview_queued",
+        "sourceSha": "b53a7f16e0451c78ba2b651a4d69919f13bc2b53",
+        "contentDigest": null,
+        "releaseDigest": null,
+        "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/4f9e1f95-821a-4584-b39a-60113dc6784f"
+      },
+      {
+        "id": "fa374381-5d86-4145-bb09-25e45aba20a2",
+        "status": "build_failed",
         "sourceSha": "b3f05c7a043234cf7d91eef7b2ad4b0c9a7d0c84",
         "contentDigest": null,
         "releaseDigest": null,
@@ -183,14 +191,6 @@
         "contentDigest": "ac41098bed4fbb7d190af20691b252e22c9ad6b194710bfcc35af627850a2b0b",
         "releaseDigest": "c20e767c99bdaac8be4ee6e665a8329ef3f4add331e0f1079fcba813755cd290",
         "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/35baa35b-a6d2-48d5-8763-5e848ad23de1"
-      },
-      {
-        "id": "b8cbff36-6769-4ef2-8ba2-66d039a6dbe0",
-        "status": "review_required",
-        "sourceSha": "b207bdda3540f6f5e391550383331f9620ac2f77",
-        "contentDigest": "ac41098bed4fbb7d190af20691b252e22c9ad6b194710bfcc35af627850a2b0b",
-        "releaseDigest": "97403ef468323092179b1154f939da8f2c39f71af02b3cf7c2138756e605ccda",
-        "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/b8cbff36-6769-4ef2-8ba2-66d039a6dbe0"
       }
     ],
     "scope": "Published revision reconciliation and private publisher status; hosted marker/reachability checked when a verified release exists. This is not a ChatGPT connection test, new approval, full hosted asset audit or production launch."
