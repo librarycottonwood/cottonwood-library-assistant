@@ -1,0 +1,9 @@
+{
+  "sourceSha": "3a5234fa273da4775760dea84237efb1f3a83823",
+  "result": "failure",
+  "sourceChecksResult": "success",
+  "cmsLiveResult": "failure",
+  "checkedAt": "2026-12-02T00:51:29.533496+00:00",
+  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/46781945204",
+  "scope": "Website build/release/privacy/browser checks; CMS migration tests; Studio fixture compilation/schema checks; local publisher runtime tests/dry build. cmsLiveResult records the separately gated published-content read/build, or skipped until configured. No account approval, hosted uptime, or public publishing verification."
+}
