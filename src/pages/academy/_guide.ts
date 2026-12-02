@@ -157,7 +157,7 @@ export const lessons: Lesson[] = [
         "text": [],
         "steps": [
           "Open chatgpt.com in your browser. Sign in to the library’s account if asked.",
-          "Choose New chat. Leave Chat selected at the top. Click in the message box and type what you need.",
+          "Choose New chat. Click in the message box and type what you need.",
           "Click the green Send arrow beside the message box. Wait for the reply to appear.",
           "Read the reply. If ChatGPT asks a question, type your answer in the same box and send it."
         ],
@@ -230,20 +230,17 @@ export const lessons: Lesson[] = [
         ]
       },
       {
-        "id": "chat-or-work",
-        "title": "Chat or Work?",
+        "id": "open-in-chatgpt",
+        "title": "Open in ChatGPT buttons",
         "text": [
-          "Use Chat for questions, ideas and writing. Use Work when you want help carrying out a library task, such as updating the website. You can choose between them in ChatGPT.",
-          "The Open in ChatGPT buttons in this academy start in Work. They open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details.",
-          "The ChatGPT name at the top left also opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT."
-        ],
-        "screenshots": [
-          {
-            "key": "academyChatgptWindow",
-            "alt": "Full ChatGPT browser window. The Chat and Work choices at the top of a new ChatGPT conversation. Chat is selected in this screenshot.",
-            "view": "modes",
-            "afterParagraph": 1
-          }
+          "The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details."
+        ]
+      },
+      {
+        "id": "chatgpt-or-codex",
+        "title": "ChatGPT or Codex?",
+        "text": [
+          "The ChatGPT name at the top left opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT."
         ]
       },
       {
@@ -537,12 +534,12 @@ export const lessons: Lesson[] = [
           {
             "key": "academyWebsiteRequest",
             "view": "website-request",
-            "alt": "ChatGPT in Work mode, with an unsent request to add an event in the message box and the green Send arrow beside it."
+            "alt": "ChatGPT with an unsent request to add an event in the message box and the green Send arrow beside it."
           }
         ],
         "title": "Add an event",
         "text": [
-          "Open a new chat, choose Work and describe the event. You can attach a flyer."
+          "Open a new chat and describe the event. You can attach a flyer."
         ],
         "prompt": "Add an event to the library website. Ask me for the details you need.",
         "steps": [
@@ -573,7 +570,7 @@ export const lessons: Lesson[] = [
         ],
         "title": "Add the newsletter",
         "text": [
-          "Choose Work in ChatGPT and attach the newsletter PDF."
+          "Open a new chat and attach the newsletter PDF."
         ],
         "prompt": "Add this as the latest newsletter on the website. Keep the older issues too.",
         "steps": [
@@ -920,17 +917,10 @@ export const lessons: Lesson[] = [
         "id": "stuck-preview",
         "title": "A preview never arrives",
         "text": [
-          "Website changes go best in a chat set to Work. In Chat, ChatGPT sometimes talks about the change and never makes the preview.",
-          "If ChatGPT keeps saying the preview is not ready, start a new chat and choose Work before you send your message. Attach the file again and repeat your request.",
+          "If ChatGPT keeps saying the preview is not ready, start a new chat, attach the file again and repeat your request.",
           "A reminder or an hourly check does not make a preview. If ChatGPT offers one for a change it has not made, say no and ask it to make the change now."
         ],
-        "prompt": "Put this on the website and show me the preview. If something stops you, tell me exactly what it is.",
-        "links": [
-          {
-            "label": "Chat or Work?",
-            "href": "/academy/chatgpt-tour/#chat-or-work"
-          }
-        ]
+        "prompt": "Put this on the website and show me the preview. If something stops you, tell me exactly what it is."
       },
       {
         "id": "broken-link",
