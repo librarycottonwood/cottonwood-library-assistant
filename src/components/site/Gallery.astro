@@ -13,7 +13,7 @@ import { refreshPhoto } from '../../content/photography';
 interface Props {
   images: LibraryImage[];
   /** Columns from tablet width up. Phones get one column. */
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
 }
 const { images: originalImages, columns = 3 } = Astro.props;
 const images = originalImages.map(refreshPhoto);
@@ -21,7 +21,7 @@ const images = originalImages.map(refreshPhoto);
 <ul class:list={['gallery', `columns-${columns}`]}>
   {images.map(image => <li>
     <figure>
-      <Image width={800} quality={70} image={image} alt={image.alt} widths={[400, 600, 800]} sizes={`(max-width: 47.99rem) 100vw, ${Math.round(100 / columns)}vw`} loading="lazy" class:list={['gallery-photo', image.fit === 'contain' && 'is-contained']} />
+      <Image width={columns === 1 ? 1720 : 800} quality={70} image={image} alt={image.alt} widths={columns === 1 ? [600, 1000, 1400, 1720] : [400, 600, 800]} sizes={`(max-width: 47.99rem) 100vw, ${Math.round(100 / columns)}vw`} loading="lazy" class:list={['gallery-photo', image.fit === 'contain' && 'is-contained']} />
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
   </li>)}

@@ -468,7 +468,7 @@ interface Props { campaign: FundraisingCampaign; }
 interface Props {
   images: LibraryImage[];
   /** Columns from tablet width up. Phones get one column. */
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
 }
 ```
 
@@ -736,6 +736,8 @@ interface Props {
   trail?: NavLink[];
   /** id for the h1. */
   headingId?: string;
+  /** Use the smaller display type for an image-led page. */
+  compact?: boolean;
 }
 ```
 
