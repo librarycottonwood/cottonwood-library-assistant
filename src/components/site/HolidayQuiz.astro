@@ -1,0 +1,357 @@
+---
+/**
+ * @component HolidayQuiz
+ * The Christmas mailer personality quiz with a reading match for each result.
+ * @use On the dedicated holiday quiz page.
+ * @avoid Embedding the quiz in news articles or other forms.
+ * @example <HolidayQuiz title={title} image={image} />
+ */
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import IconLink from './IconLink.astro';
+import { resolveImage } from '../../content/images';
+import type { LibraryImage } from '../../content/types';
+
+interface Props {
+  title: string;
+  image: LibraryImage & { key: string };
+}
+const { title, image } = Astro.props;
+const questions = [
+  {
+    prompt: 'You unexpectedly have an hour to yourself. What sounds best?',
+    answers: [
+      'Settle in with a book and something warm to drink.',
+      'Get a small task done and enjoy crossing it off.',
+      'Call someone and make a plan to get together.',
+      'Step outside for a walk and some fresh air.',
+    ],
+  },
+  {
+    prompt: 'At a holiday gathering, you’re most likely to…',
+    answers: [
+      'Find a comfortable spot and enjoy the atmosphere.',
+      'Help things run smoothly behind the scenes.',
+      'Get conversations going and bring people together.',
+      'Take a quiet break when you need one.',
+    ],
+  },
+  {
+    prompt: 'Your ideal seasonal treat is…',
+    answers: [
+      'A cozy evening with a favorite story.',
+      'A calm day with everything in order.',
+      'A meal shared with people you like.',
+      'A scenic outing somewhere peaceful.',
+    ],
+  },
+  {
+    prompt: 'When plans change at the last minute, you…',
+    answers: [
+      'Find a way to keep the day comfortable.',
+      'Make a new plan and get organized.',
+      'Check in with everyone and keep the mood light.',
+      'Treat it as a chance to do something different.',
+    ],
+  },
+  {
+    prompt: 'Choose your winter reading mood.',
+    answers: [
+      'Comforting and familiar.',
+      'Clever and full of puzzles.',
+      'Funny, lively, or good to talk about afterward.',
+      'Atmospheric, transporting, or a little mysterious.',
+    ],
+  },
+  {
+    prompt: 'Your holiday plans are finally finished. What do you do next?',
+    answers: [
+      'Curl up with a Christmas book or movie.',
+      'Tidy up and enjoy having everything done.',
+      'Invite someone over to celebrate.',
+      'Head out to enjoy winter lights or scenery.',
+    ],
+  },
+];
+const matches = [
+  {
+    name: 'The Cozy Curator',
+    description: 'You make room for comfort and small pleasures.',
+    book: 'The Christmas Bookshop',
+    author: 'Jenny Colgan',
+  },
+  {
+    name: 'The Festive Fixer',
+    description: 'You enjoy a plan and a puzzle to solve.',
+    book: 'Hercule Poirot’s Christmas',
+    author: 'Agatha Christie',
+  },
+  {
+    name: 'The Social Spark',
+    description: 'The best part of the season is sharing it.',
+    book: 'The Christmas Sisters',
+    author: 'Sarah Morgan',
+  },
+  {
+    name: 'The Winter Wanderer',
+    description: 'You recharge with fresh air and a change of scene.',
+    book: 'The Christmas Guest',
+    author: 'Peter Swanson',
+  },
+];
+const letters = ['A', 'B', 'C', 'D'];
+---
+
+<section class="holiday" aria-labelledby="holiday-title">
+  <header class="cover">
+    <p class="overline">From our Christmas mailer</p>
+    <h1 id="holiday-title">{title}</h1>
+    <p class="intro">Pick what feels like you and unwrap a Christmas book match.</p>
+    <Image
+      class="cover-art"
+      src={resolveImage(image.key)}
+      alt={image.alt}
+      widths={[240, 490]}
+      sizes="(max-width: 48rem) 7rem, 18rem"
+      format="webp"
+    />
+  </header>
+
+  <div data-holiday-quiz class="game" hidden>
+    {questions.map(({ prompt, answers }, index) => (
+      <form data-question hidden={index !== 0} aria-labelledby={`holiday-question-${index}`}>
+        <p class="overline">Question {index + 1} of {questions.length}</p>
+        <div class="progress" aria-hidden="true">
+          {questions.map((_, segment) => <span class:list={[{ filled: segment <= index }]}></span>)}
+        </div>
+        <h2 tabindex="-1" id={`holiday-question-${index}`}>
+          <span class="sr-only">Question {index + 1} of {questions.length}. </span>{prompt}
+        </h2>
+        <div class="answers" role="group" aria-labelledby={`holiday-question-${index}`}>
+          {answers.map((answer, choice) => (
+            <label class="answer">
+              <input class="sr-only" type="radio" name="answer" value={choice} required />
+              <span class="letter" aria-hidden="true">{letters[choice]}</span>
+              <span>{answer}</span>
+            </label>
+          ))}
+        </div>
+        <p class="error" data-answer-error role="alert" hidden>Choose an answer to continue.</p>
+        <div class="controls">
+          {index > 0 && <Button data-back>Back</Button>}
+          <Button type="submit" variant="primary" iconEnd="arrow">
+            {index === questions.length - 1 ? 'Reveal my match' : 'Next question'}
+          </Button>
+        </div>
+      </form>
+    ))}
+
+    <div data-tie hidden>
+      <p class="overline">Your holiday style</p>
+      <h2 tabindex="-1">You’re a seasonal blend!</h2>
+      <p>Two or more styles tied. Pick the one that feels most like you to reveal its book match.</p>
+      <div class="tie-options">
+        {matches.map(({ name }, index) => <Button data-tie-choice={index} hidden>{name}</Button>)}
+      </div>
+    </div>
+
+    {matches.map(({ name, description, book, author }) => (
+      <div data-match hidden>
+        <p class="overline">Your holiday style</p>
+        <h2 tabindex="-1">{name}</h2>
+        <p>{description}</p>
+        <div class="bookmark">
+          <p class="overline">Your Christmas reading match</p>
+          <p class="book"><cite>{book}</cite></p>
+          <p>by {author}</p>
+        </div>
+        <div class="result-actions">
+          <Button data-restart>Play again</Button>
+          <Button data-other-matches hidden>See tied styles</Button>
+        </div>
+        <div class="support">
+          <IconLink href="/donate/" icon="heart">Support your library</IconLink>
+        </div>
+      </div>
+    ))}
+  </div>
+  <noscript><p class="game">Turn on JavaScript in your browser to play the holiday quiz.</p></noscript>
+</section>
+
+<script>
+  const quiz = document.querySelector<HTMLElement>('[data-holiday-quiz]');
+  if (quiz) {
+    const questions = [...quiz.querySelectorAll<HTMLFormElement>('[data-question]')];
+    const tie = quiz.querySelector<HTMLElement>('[data-tie]')!;
+    const tieChoices = [...tie.querySelectorAll<HTMLButtonElement>('[data-tie-choice]')];
+    const matches = [...quiz.querySelectorAll<HTMLElement>('[data-match]')];
+    const screens = [...questions, tie, ...matches];
+    let tiedMatches: number[] = [];
+
+    const show = (screen: HTMLElement) => {
+      screens.forEach(item => { item.hidden = item !== screen; });
+      screen.querySelector<HTMLElement>('h2')?.focus();
+    };
+
+    const showMatch = (index: number) => {
+      const match = matches[index];
+      match.querySelector<HTMLButtonElement>('[data-other-matches]')!.hidden = tiedMatches.length < 2;
+      show(match);
+    };
+
+    questions.forEach((question, index) => {
+      const error = question.querySelector<HTMLElement>('[data-answer-error]')!;
+      question.addEventListener('change', () => { error.hidden = true; });
+      question.querySelector('[data-back]')?.addEventListener('click', () => show(questions[index - 1]));
+      // Keep the native radio controls while reporting the error inside the card.
+      question.noValidate = true;
+      question.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!new FormData(question).has('answer')) {
+          error.hidden = false;
+          question.querySelector<HTMLInputElement>('input')?.focus();
+          return;
+        }
+        if (index < questions.length - 1) {
+          show(questions[index + 1]);
+          return;
+        }
+        const totals = matches.map(() => 0);
+        for (const item of questions) {
+          totals[Number(new FormData(item).get('answer'))]++;
+        }
+        const highest = Math.max(...totals);
+        tiedMatches = totals.flatMap((count, style) => count === highest ? [style] : []);
+        if (tiedMatches.length === 1) {
+          showMatch(tiedMatches[0]);
+          return;
+        }
+        tieChoices.forEach((button, style) => { button.hidden = !tiedMatches.includes(style); });
+        show(tie);
+      });
+    });
+
+    tieChoices.forEach((button, style) => button.addEventListener('click', () => showMatch(style)));
+    matches.forEach(match => {
+      match.querySelector('[data-other-matches]')?.addEventListener('click', () => show(tie));
+      match.querySelector('[data-restart]')?.addEventListener('click', () => {
+        questions.forEach(question => {
+          question.reset();
+          question.querySelector<HTMLElement>('[data-answer-error]')!.hidden = true;
+        });
+        tiedMatches = [];
+        show(questions[0]);
+      });
+    });
+    quiz.hidden = false;
+  }
+</script>
+
+<style>
+  .holiday {
+    --pine: #173e33;
+    --berry: #84333d;
+    --paper: #fffdf7;
+    --edge: #d8cdb9;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: var(--space-md);
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: var(--space-md) var(--page-inset);
+  }
+  .holiday [hidden] { display: none; }
+  .cover, .game {
+    border-radius: 1.25rem;
+    padding: var(--space-md);
+  }
+  .cover {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-sm);
+    background: var(--pine);
+    color: var(--paper);
+    border: 1px solid var(--pine);
+  }
+  .cover .overline { color: #f5dfae; }
+  .cover-art {
+    width: min(100%, 18rem);
+    height: auto;
+    background: white;
+    border-radius: .6rem;
+    margin-block-start: var(--space-xs);
+  }
+  .game {
+    width: 100%;
+    border: 1px solid var(--edge);
+    border-top: .375rem solid var(--berry);
+    background: var(--paper);
+    color: var(--pine);
+  }
+  h1, h2, p { margin: 0; }
+  h1, h2, .book {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); margin-block: var(--space-xs) var(--space-sm); }
+  h2:focus { outline: none; }
+  h2:focus-visible { outline: 2px solid var(--berry); outline-offset: .25rem; }
+  .overline { font-size: .8rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+  .progress { display: flex; gap: var(--space-xs); margin-block-start: var(--space-xs); }
+  .progress span { height: .25rem; border-radius: 1rem; flex: 1; background: #e5dccb; }
+  .progress .filled { background: var(--berry); }
+  .answers, .tie-options { display: grid; gap: var(--space-xs); }
+  .answer {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-xs);
+    align-items: center;
+    position: relative;
+    border: 1px solid var(--edge);
+    border-radius: .65rem;
+    padding: var(--space-xs);
+    min-height: 3.25rem;
+    cursor: pointer;
+  }
+  .answer:hover { border-color: var(--pine); }
+  .answer:has(input:checked) { border-color: var(--pine); background: #e8efe6; box-shadow: inset 0 0 0 1px var(--pine); }
+  .answer:has(input:focus-visible) { outline: 2px solid var(--berry); outline-offset: 2px; }
+  .letter {
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    background: #efe6d4;
+    color: var(--pine);
+    font-size: .85rem;
+    font-weight: 750;
+  }
+  .answer:has(input:checked) .letter { background: var(--pine); color: var(--paper); }
+  .controls, .result-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-start: var(--space-sm); }
+  .controls { justify-content: space-between; }
+  .controls > :last-child { margin-inline-start: auto; }
+  .error { margin-block-start: var(--space-xs); color: var(--berry); font-weight: 700; }
+  .tie-options, .support { margin-block-start: var(--space-sm); }
+  .bookmark {
+    display: grid;
+    gap: var(--space-xs);
+    border-inline-start: .25rem solid var(--berry);
+    border-radius: .25rem;
+    background: #f1e7d4;
+    margin-block-start: var(--space-sm);
+    padding: var(--space-sm);
+  }
+  .book { font-size: clamp(1.35rem, 2.6vw, 2.1rem); }
+  @media (max-width: 48rem) {
+    .holiday { grid-template-columns: 1fr; gap: var(--space-sm); padding-block: var(--space-sm); }
+    .cover, .game { padding: var(--space-sm); }
+    .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 7rem); gap: var(--space-xs); align-items: center; }
+    .cover .overline, .cover h1 { grid-column: 1 / -1; }
+    .cover-art { width: 100%; margin: 0; }
+  }
+</style>

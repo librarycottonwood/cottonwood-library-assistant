@@ -182,6 +182,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [Heading](#heading) | Page and section headings in Bree Serif, plus bold card-style titles. |
 | [HeroContacts](#herocontacts) | Directions and phone links, shown as two plain rows after the hero actions on phones and tablets. |
 | [HeroHeading](#heroheading) | The complete homepage heading, with its final word in the chosen handwritten style. |
+| [HolidayQuiz](#holidayquiz) | The Christmas mailer personality quiz with a reading match for each result. |
 | [IconLink](#iconlink) | A text link with an icon before or after it, underlined on hover. |
 | [IllustratedCallout](#illustratedcallout) | An open invitation pairing left-aligned copy and an action with artwork to the right, or above on phones. |
 | [LeafAccent](#leafaccent) | A small family of outlined botanicals: an upright sprig, a flower with paired leaves, or a horizontal branch. |
@@ -583,6 +584,24 @@ interface Props { lines: readonly string[]; id: string; }
 
 ```astro
 <HeroHeading lines={hero.heading} id="welcome-heading" />
+```
+
+### HolidayQuiz
+
+`src/components/site/HolidayQuiz.astro` — The Christmas mailer personality quiz with a reading match for each result.
+
+- **Use for:** On the dedicated holiday quiz page.
+- **Don't use for:** Embedding the quiz in news articles or other forms.
+
+```ts
+interface Props {
+  title: string;
+  image: LibraryImage & { key: string };
+}
+```
+
+```astro
+<HolidayQuiz title={title} image={image} />
 ```
 
 ### IconLink

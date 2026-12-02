@@ -60,6 +60,10 @@ const featuredDate = featured && new Intl.DateTimeFormat('en-US', { month: 'long
     <Text tone="muted">{leadPost.summary}</Text>
     <Button href={leadPost.href} variant="accent" iconEnd="arrow" screenReaderText={`about ${leadPost.title}`}>Read more</Button>
   </Split>}
+  <Section title="What’s your holiday survival style?" headingId="holiday-quiz-heading" gap="sm">
+    <Text>Play the Christmas mailer quiz and find your holiday reading match.</Text>
+    <Button href="/holiday-quiz/" iconEnd="arrow">Play the holiday quiz</Button>
+  </Section>
   {laterEvents.length > 0 && <Section title="Upcoming Events" headingId="events-heading" id="upcoming">
     <EventCards events={laterEvents} programs={programs} fill={false} limit={9} />
   </Section>}
