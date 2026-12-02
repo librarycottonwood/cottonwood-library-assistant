@@ -1,0 +1,21 @@
+{
+  "request": "Add the 2026 Christmas mailer, its holiday quiz and reading matches, and the winter roof appeal to Library News.",
+  "sanityDocuments": [
+    {
+      "id": "7047135a-3135-4be4-80a7-06cdf6ab7227",
+      "revision": "g9GojNR1rRP2QZwbPJErXC",
+      "fields": [
+        "title",
+        "slug",
+        "category",
+        "summary",
+        "publishedAt",
+        "body",
+        "image",
+        "gallery"
+      ],
+      "before": null
+    }
+  ],
+  "requestedInChat": "2026-12-01"
+}
