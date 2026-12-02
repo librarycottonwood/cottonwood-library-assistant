@@ -132,7 +132,7 @@ export const services = [
     "id": "buffer",
     "group": "daily",
     "name": "Buffer",
-    "purpose": "Connects ChatGPT to the library’s Facebook Page. Open it only to add a social account or repair its connection.",
+    "purpose": "Connects ChatGPT to the library’s social media. Open it only to add a social account or repair its connection.",
     "href": "https://publish.buffer.com/",
     "label": "Open Buffer"
   }
@@ -507,10 +507,10 @@ export const lessons: Lesson[] = [
       },
       {
         "id": "other-services",
-        "title": "Email, Facebook and reports",
+        "title": "Email, social posts and reports",
         "text": [
           "Ask ChatGPT to write a newsletter email, then send it from Givebutter’s Engage section.",
-          "For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page.",
+          "For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page. You can also schedule a week of posts at once.",
           "For donation totals or website visits, ask for a report and give the dates."
         ],
         "links": [
@@ -519,7 +519,7 @@ export const lessons: Lesson[] = [
             "href": "/academy/everyday-jobs/"
           },
           {
-            "label": "Facebook posts",
+            "label": "Social posts",
             "href": "/academy/facebook-posts/"
           }
         ]
@@ -707,28 +707,100 @@ export const lessons: Lesson[] = [
   },
   {
     "slug": "facebook-posts",
-    "title": "Facebook posts",
-    "summary": "Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.",
+    "title": "Social posts",
+    "summary": "Ask ChatGPT for a post, say yes, and it goes out. One place or several, now or later.",
     "parts": [
       {
         "id": "facebook",
-        "title": "Make a Facebook post",
+        "title": "Post to one place",
         "text": [
           "ChatGPT writes the post and shows it to you. When you say yes, it posts to the library’s Facebook Page. You do not need to open any other website."
         ],
         "prompt": "Write a Facebook post about this: [page link].",
         "steps": [
           "Read the post ChatGPT writes and ask for any changes.",
-          "Say yes to post it now. To post it later, give the day and time, such as “post it Friday at 9 in the morning”.",
-          "ChatGPT tells you when the post is on Facebook, or when it is set to appear."
+          "Say yes to post it now.",
+          "ChatGPT tells you when the post is up."
+        ]
+      },
+      {
+        "id": "several-places",
+        "title": "Post to several places at once",
+        "text": [
+          "Ask once and name the places. ChatGPT writes a version for each one, because each works a little differently: Facebook can carry the website link, and Instagram needs a photo and a shorter caption.",
+          "One yes posts to every place that is connected. Today that is the library’s Facebook Page. For a place that is not connected yet, such as Instagram, ChatGPT gives you the wording to paste there yourself."
+        ],
+        "prompt": "Post about this on Facebook and Instagram: [page link]. Use the photo from that page.",
+        "links": [
+          {
+            "label": "Connect Instagram",
+            "href": "/academy/facebook-posts/#buffer-connect"
+          }
+        ]
+      },
+      {
+        "id": "schedule",
+        "title": "Schedule posts ahead",
+        "text": [
+          "A post does not have to go out the moment you write it. Give ChatGPT a day and time, or plan a whole week in one message and approve it once."
+        ],
+        "prompt": "Plan this week’s posts: Monday about [event], Wednesday about [news] and Friday about [reminder]. Schedule each one for 9 in the morning.",
+        "steps": [
+          "ChatGPT shows every post with its day and time. Ask for any changes.",
+          "Say yes once. ChatGPT schedules them all and tells you when each will appear.",
+          "To check later, ask “What posts are scheduled?”",
+          "To change one, say so: “Move Friday’s post to Saturday” or “Cancel Wednesday’s post”."
+        ]
+      },
+      {
+        "id": "every-week",
+        "title": "Have ChatGPT start the week for you",
+        "text": [
+          "A scheduled task makes ChatGPT begin the job by itself. Each week it reads the upcoming events and news on the website, writes the posts and waits for you.",
+          "Nothing is posted until you say yes. Open the task’s chat under Scheduled, read the posts and answer there."
+        ],
+        "prompt": "Every Monday at 9 in the morning, write this week’s posts from the events and news on our website. Show them to me with a day and time for each, and wait for my yes before posting anything.",
+        "links": [
+          {
+            "label": "Scheduled: tasks for later",
+            "href": "/academy/chatgpt-tour/#scheduled"
+          }
+        ]
+      },
+      {
+        "id": "habits",
+        "title": "Habits that help posts get seen",
+        "text": [
+          "Small, steady habits do more than one big push."
+        ],
+        "items": [
+          {
+            "label": "Keep a rhythm",
+            "text": "Two or three posts a week, planned in one sitting, are easier to keep up than a post whenever someone remembers."
+          },
+          {
+            "label": "Start from the website",
+            "text": "Every event, news post and fundraiser on the website can become a post. After a website update, ask ChatGPT to share it."
+          },
+          {
+            "label": "Add a photo",
+            "text": "A real photo from the library gives people a reason to stop and look. Attach one, or ask ChatGPT to use the photo from the website page."
+          },
+          {
+            "label": "Include the link",
+            "text": "For an event or a fundraiser, ask for the website link in the post so people can act on it."
+          },
+          {
+            "label": "Answer comments",
+            "text": "A quick, friendly reply keeps people coming back. ChatGPT can help you word it."
+          }
         ]
       },
       {
         "id": "after-posting",
-        "title": "Comments, corrections and Instagram",
+        "title": "Comments and corrections",
         "text": [
-          "To answer a comment or fix a post that is already up, open the post on Facebook. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask.",
-          "Instagram is not connected yet. ChatGPT gives you the Instagram wording, and you post it in Instagram yourself."
+          "To answer a comment or fix a post that is already up, open the post on Facebook or Instagram. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask."
         ],
         "prompt": "Someone left this comment on our Facebook post. Help me write a friendly reply: [paste the comment]"
       },
@@ -736,7 +808,8 @@ export const lessons: Lesson[] = [
         "id": "buffer-connect",
         "title": "Add another social account",
         "text": [
-          "Buffer is the service that lets ChatGPT post to Facebook. Only the main person for the accounts needs to open it, and only to add a social account or repair its connection.",
+          "Buffer is the service that lets ChatGPT post for the library. Only the main person for the accounts and the backup need to open it, and only to add a social account or repair its connection.",
+          "Connect Instagram here once, and one yes in ChatGPT posts to Facebook and Instagram together. The library’s free Buffer plan holds up to three accounts.",
           "Buffer calls each connected social account a channel. Connecting an account requires administrator access in Buffer and permission to manage that social account."
         ],
         "steps": [
@@ -798,6 +871,7 @@ export const lessons: Lesson[] = [
         "title": "If the account does not appear",
         "text": [
           "Check which social account you signed in with. For Facebook, that profile needs Full control of the library’s Page.",
+          "Instagram may ask you to switch the library’s profile to a professional account before it connects. That is free.",
           "If Buffer’s connection controls are unavailable, or it asks for an upgrade, tell ChatGPT what you see."
         ],
         "links": [
@@ -968,10 +1042,10 @@ export const lessons: Lesson[] = [
         "prompt": "Help me answer a visitor’s question. Ask for their question and the facts I know, then draft a friendly reply."
       },
       {
-        "title": "Plan a week of Facebook posts",
+        "title": "Plan a week of social posts",
         "icon": "calendar",
         "text": [],
-        "prompt": "Plan three Facebook posts for this week. Ask what is happening and what photos we have, then suggest captions and a posting order."
+        "prompt": "Plan three social posts for this week. Ask what is happening and what photos we have, then show me each post with a day and time. Schedule them when I say yes."
       },
       {
         "title": "Freshen up a website page",
@@ -1202,8 +1276,8 @@ export const quickReference = [
     "In Givebutter, open Transactions → New Transaction. Choose the fundraiser and the person’s name, enter the amount and date, select Cash or Check, then save."
   ],
   [
-    "Post on Facebook",
-    "Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page."
+    "Post on social media",
+    "Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page. Give a day and time to post it later."
   ],
   [
     "Announce a closure",

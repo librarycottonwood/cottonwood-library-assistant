@@ -19,7 +19,7 @@ Content reviewed: December 1, 2026. These are lesson instructions, not proof of 
 
 - [Update the website](https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/): Add an event, correct a page or upload the newsletter.
 - [Newsletters and donations](https://www.cottonwoodcommunitylibrary.com/academy/everyday-jobs/): Send the newsletter, find subscribers and work with donation records.
-- [Facebook posts](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/): Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.
+- [Social posts](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/): Ask ChatGPT for a post, say yes, and it goes out. One place or several, now or later.
 - [Closures and problems](https://www.cottonwoodcommunitylibrary.com/academy/when-something-goes-wrong/): Post a closure, cancel an event or ask for help with the website.
 - [Examples](https://www.cottonwoodcommunitylibrary.com/academy/practice-with-a-buddy/): Choose an idea to open a ready-written message in ChatGPT. Read it, then send it.
 - [Accounts and websites](https://www.cottonwoodcommunitylibrary.com/academy/accounts-and-tools/): The websites you may use, who manages the accounts and how to add a person.
@@ -270,18 +270,18 @@ Describe the change and check the draft. Open the preview to see how it will loo
 
 - [Follow the website update steps](https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/)
 
-### Email, Facebook and reports
+### Email, social posts and reports
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/library-assistant/#other-services
 
 Ask ChatGPT to write a newsletter email, then send it from Givebutter’s Engage section.
 
-For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page.
+For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page. You can also schedule a week of posts at once.
 
 For donation totals or website visits, ask for a report and give the dates.
 
 - [Newsletters and donations](https://www.cottonwoodcommunitylibrary.com/academy/everyday-jobs/)
-- [Facebook posts](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/)
+- [Social posts](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/)
 
 ## Update the website
 
@@ -433,13 +433,13 @@ Example message:
 
 > How much did the library receive in donations last month, and how many people visited the website?
 
-## Facebook posts
+## Social posts
 
 Page: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/
 
-Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.
+Ask ChatGPT for a post, say yes, and it goes out. One place or several, now or later.
 
-### Make a Facebook post
+### Post to one place
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#facebook
 
@@ -451,17 +451,77 @@ Example message:
 
 1. Read the post ChatGPT writes and ask for any changes.
 
-2. Say yes to post it now. To post it later, give the day and time, such as “post it Friday at 9 in the morning”.
+2. Say yes to post it now.
 
-3. ChatGPT tells you when the post is on Facebook, or when it is set to appear.
+3. ChatGPT tells you when the post is up.
 
-### Comments, corrections and Instagram
+### Post to several places at once
+
+Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#several-places
+
+Ask once and name the places. ChatGPT writes a version for each one, because each works a little differently: Facebook can carry the website link, and Instagram needs a photo and a shorter caption.
+
+One yes posts to every place that is connected. Today that is the library’s Facebook Page. For a place that is not connected yet, such as Instagram, ChatGPT gives you the wording to paste there yourself.
+
+Example message:
+
+> Post about this on Facebook and Instagram: [page link]. Use the photo from that page.
+
+- [Connect Instagram](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-connect)
+
+### Schedule posts ahead
+
+Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#schedule
+
+A post does not have to go out the moment you write it. Give ChatGPT a day and time, or plan a whole week in one message and approve it once.
+
+Example message:
+
+> Plan this week’s posts: Monday about [event], Wednesday about [news] and Friday about [reminder]. Schedule each one for 9 in the morning.
+
+1. ChatGPT shows every post with its day and time. Ask for any changes.
+
+2. Say yes once. ChatGPT schedules them all and tells you when each will appear.
+
+3. To check later, ask “What posts are scheduled?”
+
+4. To change one, say so: “Move Friday’s post to Saturday” or “Cancel Wednesday’s post”.
+
+### Have ChatGPT start the week for you
+
+Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#every-week
+
+A scheduled task makes ChatGPT begin the job by itself. Each week it reads the upcoming events and news on the website, writes the posts and waits for you.
+
+Nothing is posted until you say yes. Open the task’s chat under Scheduled, read the posts and answer there.
+
+Example message:
+
+> Every Monday at 9 in the morning, write this week’s posts from the events and news on our website. Show them to me with a day and time for each, and wait for my yes before posting anything.
+
+- [Scheduled: tasks for later](https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#scheduled)
+
+### Habits that help posts get seen
+
+Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#habits
+
+Small, steady habits do more than one big push.
+
+**Keep a rhythm:** Two or three posts a week, planned in one sitting, are easier to keep up than a post whenever someone remembers.
+
+**Start from the website:** Every event, news post and fundraiser on the website can become a post. After a website update, ask ChatGPT to share it.
+
+**Add a photo:** A real photo from the library gives people a reason to stop and look. Attach one, or ask ChatGPT to use the photo from the website page.
+
+**Include the link:** For an event or a fundraiser, ask for the website link in the post so people can act on it.
+
+**Answer comments:** A quick, friendly reply keeps people coming back. ChatGPT can help you word it.
+
+### Comments and corrections
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#after-posting
 
-To answer a comment or fix a post that is already up, open the post on Facebook. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask.
-
-Instagram is not connected yet. ChatGPT gives you the Instagram wording, and you post it in Instagram yourself.
+To answer a comment or fix a post that is already up, open the post on Facebook or Instagram. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask.
 
 Example message:
 
@@ -471,7 +531,9 @@ Example message:
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-connect
 
-Buffer is the service that lets ChatGPT post to Facebook. Only the main person for the accounts needs to open it, and only to add a social account or repair its connection.
+Buffer is the service that lets ChatGPT post for the library. Only the main person for the accounts and the backup need to open it, and only to add a social account or repair its connection.
+
+Connect Instagram here once, and one yes in ChatGPT posts to Facebook and Instagram together. The library’s free Buffer plan holds up to three accounts.
 
 Buffer calls each connected social account a channel. Connecting an account requires administrator access in Buffer and permission to manage that social account.
 
@@ -515,6 +577,8 @@ If Buffer says a channel needs refreshing, reconnect the existing channel. Refre
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-account-help
 
 Check which social account you signed in with. For Facebook, that profile needs Full control of the library’s Page.
+
+Instagram may ask you to switch the library’s profile to a professional account before it connects. That is free.
 
 If Buffer’s connection controls are unavailable, or it asks for an upgrade, tell ChatGPT what you see.
 
@@ -686,11 +750,11 @@ Example message:
 
 > Help me answer a visitor’s question. Ask for their question and the facts I know, then draft a friendly reply.
 
-### Plan a week of Facebook posts
+### Plan a week of social posts
 
 Example message:
 
-> Plan three Facebook posts for this week. Ask what is happening and what photos we have, then suggest captions and a posting order.
+> Plan three social posts for this week. Ask what is happening and what photos we have, then show me each post with a day and time. Schedule them when I say yes.
 
 ### Freshen up a website page
 
@@ -813,7 +877,7 @@ Keeps donations, fundraisers and the newsletter mailing list. Its Engage section
 
 #### Buffer
 
-Connects ChatGPT to the library’s Facebook Page. Open it only to add a social account or repair its connection.
+Connects ChatGPT to the library’s social media. Open it only to add a social account or repair its connection.
 
 [Open Buffer](https://publish.buffer.com/)
 
@@ -957,9 +1021,9 @@ In Givebutter, open Contacts → Filter → Tags → Library Newsletter.
 
 In Givebutter, open Transactions → New Transaction. Choose the fundraiser and the person’s name, enter the amount and date, select Cash or Check, then save.
 
-### Post on Facebook
+### Post on social media
 
-Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page.
+Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page. Give a day and time to post it later.
 
 ### Announce a closure
 

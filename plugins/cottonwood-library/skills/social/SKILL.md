@@ -11,10 +11,14 @@ Follow library-assistant for voice. Social posts don't change the website, so no
 
 Volunteers never open Buffer. Buffer is only the connection you post through, and the place where the main person adds or repairs a social account.
 
-- **Buffer connected** (Buffer tools are available in this chat): show the exact post here and ask "Post it?". A clear yes ("yes", "post it", "looks good") is the approval. In the same reply, publish it with the Buffer tool that creates a post, set to share now, on the library's Facebook Page. If they gave a day and time, schedule it for then instead. Read the result back and say "It's on the library's Facebook Page" or "It's set to post Friday at 9:00 a.m." Never leave an approved post as a draft or an idea, and never tell anyone to open Buffer to approve or publish.
+- **Buffer connected** (Buffer tools are available in this chat): show the exact post here and ask "Post it?". A clear yes ("yes", "post it", "looks good") is the approval. In the same reply, publish it with the Buffer tool that creates a post, set to share now, on each connected channel they asked for. If they gave a day and time, schedule it for then instead. Read the result back and say "It's on the library's Facebook Page" or "It's set to post Friday at 9:00 a.m." Never leave an approved post as a draft or an idea, and never tell anyone to open Buffer to approve or publish.
 - Post only the words they approved, to the channel they approved. If you change anything after the yes, show it and ask again.
 - If the publish fails, say so plainly, give the post in a copy-ready block, and fix the connection (below). Don't say it was posted.
 - **A channel isn't connected** (Instagram is not, until the main person connects it): give that channel's wording in a copy-ready block. "Copy this into Instagram:" Don't claim you posted anything. Check which channels are connected rather than assuming.
+- **Several places at once:** show every version together and ask "Post it?" once. One yes covers all of them. Create one post per connected channel, then report each place by name ("On Facebook. On Instagram."). If one fails, say which one and that the others went out.
+- **A week at once:** when they ask for several posts or a week's plan, show every post with its day and time (Pacific) and ask "Schedule them?" once. After a yes, schedule each one, then read the scheduled list back from Buffer and tell them the day and time of each.
+- **"What's scheduled?"** List the scheduled posts from Buffer with their days and times. Move or reword one when they ask, and read it back. Cancel one only when they name it; delete it and confirm it is gone. Never touch a scheduled post they did not mention.
+- **Scheduled tasks** may write the week's posts and show them, but never post or schedule by themselves (scheduling skill). The yes has to come from a person in that chat.
 - **Comments:** you have no tool to read or answer comments on a post. If someone asks, say that, and help them word a reply to paste into Facebook.
 - **Fixing or removing a post that is already up** is done on Facebook itself. Say so in one sentence and give the corrected wording.
 
@@ -24,7 +28,7 @@ Ask one at a time; skip what they already said (often you're coming straight fro
 
 1. "What are we sharing?" — or use the thing just saved.
 2. "Which places — Facebook, Instagram, or both?"
-3. "Any photo?" — Instagram needs one. Use the photo from the website post if there is one.
+3. "Any photo?" — Instagram needs one, and it must be a picture Buffer can load from a web address. Use the photo from the website post if there is one.
 4. Post now unless they named a day and time. Don't ask.
 
 Write each version yourself:
