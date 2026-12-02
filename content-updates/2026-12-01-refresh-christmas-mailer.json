@@ -1,0 +1,21 @@
+{
+  "request": "Refresh: add the revised 2026 Christmas mailer to Library News (#156), and put the academy and assistant update (#157) on the live website. The mailer save was refused because another save reached main first.",
+  "sanityDocuments": [
+    {
+      "id": "7047135a-3135-4be4-80a7-06cdf6ab7227",
+      "revision": "8lP5JC4BIVkfBcZAzYcsR8",
+      "fields": [
+        "title",
+        "slug",
+        "category",
+        "summary",
+        "publishedAt",
+        "body",
+        "image",
+        "gallery"
+      ],
+      "before": null
+    }
+  ],
+  "requestedInChat": "2026-12-01"
+}
