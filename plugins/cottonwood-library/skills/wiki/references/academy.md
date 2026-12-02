@@ -64,7 +64,7 @@ Example message:
 
 Screenshot: Full ChatGPT browser window. ChatGPT’s upper-left sidebar, with the New chat button below the search and sidebar icons.
 
-2. Choose New chat. Leave Chat selected at the top. Click in the message box and type what you need.
+2. Choose New chat. Click in the message box and type what you need.
 
 Screenshot: Full ChatGPT browser window. A message typed in ChatGPT. The Send button is the green circle with an upward arrow at the bottom right of the message box.
 
@@ -106,21 +106,17 @@ Screenshot: ChatGPT’s full browser window, focused on the left sidebar with Ne
 
 **Show or hide the sidebar:** The small panel button beside Search opens or closes this menu. On a narrow screen, open the sidebar to see these choices.
 
-### If you see Chat and Work
+### Open in ChatGPT buttons
 
-Section: https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chat-or-work
+Section: https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#open-in-chatgpt
 
-ChatGPT may show two choices at the top of a new chat: Chat and Work. If you see them, choose Work for a library task, such as updating the website. Chat is for questions, ideas and writing.
+The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details.
 
-Screenshot: The Chat and Work choices, while ChatGPT still shows them.
+### ChatGPT or Codex?
 
-Image description: Full ChatGPT browser window. The Chat and Work choices at the top of a new ChatGPT conversation. Chat is selected in this screenshot.
+Section: https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chatgpt-or-codex
 
-ChatGPT is removing this choice. If you do not see it, there is nothing to pick. Just send your message.
-
-The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details. While the Chat and Work choice exists, these buttons pick Work for you.
-
-The ChatGPT name at the top left also opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT.
+The ChatGPT name at the top left opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT.
 
 ### Scheduled: tasks for later
 
@@ -297,7 +293,7 @@ Add an event, correct a page or upload the newsletter.
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/#add-event
 
-Open a new chat and describe the event. You can attach a flyer. If you see Chat and Work at the top, choose Work first.
+Open a new chat and describe the event. You can attach a flyer.
 
 Screenshot: ChatGPT with an unsent request to add an event in the message box and the green Send arrow beside it.
 
@@ -329,7 +325,7 @@ Example message:
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/#newsletter-pdf
 
-Open a new chat and attach the newsletter PDF. If you see Chat and Work at the top, choose Work first.
+Open a new chat and attach the newsletter PDF.
 
 Example message:
 
@@ -634,15 +630,11 @@ Section: https://www.cottonwoodcommunitylibrary.com/academy/when-something-goes-
 
 If ChatGPT keeps saying the preview is not ready, start a new chat, attach the file again and repeat your request.
 
-If you see Chat and Work at the top of the new chat, choose Work before you send your message.
-
 A reminder or an hourly check does not make a preview. If ChatGPT offers one for a change it has not made, say no and ask it to make the change now.
 
 Example message:
 
 > Put this on the website and show me the preview. If something stops you, tell me exactly what it is.
-
-- [If you see Chat and Work](https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chat-or-work)
 
 ### A button or page is broken
 
