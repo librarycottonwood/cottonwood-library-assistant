@@ -1,5 +1,5 @@
 // Shared content for the academy and printable handbook.
-export const reviewed = "November 13, 2026";
+export const reviewed = "December 1, 2026";
 export const academyUrl = "https://www.cottonwoodcommunitylibrary.com/academy/";
 export interface Part {
   id?: string;
@@ -898,12 +898,43 @@ export const lessons: Lesson[] = [
         "prompt": "This page still shows the old hours: [page link]. They should be [new hours]. Can you check?"
       },
       {
+        "id": "stuck-preview",
+        "title": "A preview never arrives",
+        "text": [
+          "Website changes go best in a chat set to Work. In Chat, ChatGPT sometimes talks about the change and never makes the preview.",
+          "If ChatGPT keeps saying the preview is not ready, start a new chat and choose Work before you send your message. Attach the file again and repeat your request.",
+          "A reminder or an hourly check does not make a preview. If ChatGPT offers one for a change it has not made, say no and ask it to make the change now."
+        ],
+        "prompt": "Put this on the website and show me the preview. If something stops you, tell me exactly what it is.",
+        "links": [
+          {
+            "label": "Chat or Work?",
+            "href": "/academy/chatgpt-tour/#chat-or-work"
+          }
+        ]
+      },
+      {
         "id": "broken-link",
         "title": "A button or page is broken",
         "text": [
           "Send ChatGPT the page link and say what you clicked and what happened. Attach a screenshot if you have one."
         ],
         "prompt": "The Donate button on this page does not open: [page link]. Can you check what is wrong?"
+      },
+      {
+        "id": "website-emails",
+        "title": "An email you are not sure about",
+        "text": [
+          "The services behind the website send emails from time to time: notices, receipts, price changes and warnings. Most need nothing from you.",
+          "Copy the whole email into ChatGPT, or attach a screenshot of it, and ask. ChatGPT will tell you whether anything needs doing, what the email means and what to do next.",
+          "An email titled “Website check needs attention” usually clears up by itself, and a second email says it is resolved. You can still ask ChatGPT to check."
+        ],
+        "prompt": "Is this email important? Do we need to do anything? [paste the email here]",
+        "steps": [
+          "Do not click links in an email you were not expecting. Ask ChatGPT first.",
+          "Never type a password or a sign-in code into ChatGPT.",
+          "If the email is a bill or asks for payment, ChatGPT will say what it is for. The board decides whether to pay."
+        ]
       },
       {
         "id": "access",
@@ -1026,7 +1057,7 @@ export const lessons: Lesson[] = [
   {
     "slug": "accounts-and-tools",
     "title": "Accounts and websites",
-    "summary": "Links to the websites you may use for library work.",
+    "summary": "The websites you may use, who manages the accounts and how to add a person.",
     "parts": [
       {
         "id": "sign-in-help",
@@ -1044,6 +1075,79 @@ export const lessons: Lesson[] = [
             "label": "Website systems",
             "href": "/academy/website-systems/"
           }
+        ]
+      },
+      {
+        "id": "who-is-in-charge",
+        "title": "Who is in charge of the accounts",
+        "text": [
+          "The library owns every account, and the board decides who may use them. One board member is the main person for the website and its accounts, and a second board member is the backup. Their names are in the private account list.",
+          "Volunteers do not need to open the behind-the-scenes services, because ChatGPT works with them for you."
+        ],
+        "items": [
+          {
+            "label": "Board only",
+            "text": "Adding or removing a person, changing a password, paying a bill, renewing the web address and closing an account."
+          },
+          {
+            "label": "Any trained volunteer",
+            "text": "Asking ChatGPT for website updates, posts, newsletters and reports from the library’s ChatGPT account."
+          },
+          {
+            "label": "ChatGPT",
+            "text": "Everything technical: the website files, previews, saving, repairs and checking that the website works."
+          }
+        ]
+      },
+      {
+        "id": "password-list",
+        "title": "The master password list",
+        "text": [
+          "The board keeps one master password list with the sign-in for every library account. The main person and the backup each know where it is.",
+          "The list is private. It never goes in ChatGPT, in an email, on the website or in a shared document."
+        ],
+        "steps": [
+          "When a password changes, update the list the same day and tell the backup.",
+          "After changing the ChatGPT password, send ChatGPT “turn repairs back on”. A new password pauses automatic repairs until you do.",
+          "Not sure which account something uses? Ask ChatGPT. It can tell you the account and how to sign in, but it never needs the password."
+        ],
+        "links": [
+          {
+            "label": "If automatic repairs are paused",
+            "href": "/academy/automatic-repairs/"
+          }
+        ]
+      },
+      {
+        "id": "add-a-person",
+        "title": "Add a new person",
+        "text": [
+          "Most library work happens in the library’s one ChatGPT account. A new volunteer does not need an account of their own. The board gives them the library’s ChatGPT sign-in from the master password list.",
+          "The library’s ChatGPT plan has one sign-in that everyone shares, so there are no extra seats to add. If the board ever wants a separate ChatGPT sign-in for each person, that is a different plan. Ask ChatGPT before changing anything, so the library’s plugin, connections and scheduled tasks keep working."
+        ],
+        "items": [
+          {
+            "label": "ChatGPT and Buffer",
+            "text": "Shared library sign-ins. The board shares them from the master password list."
+          },
+          {
+            "label": "Givebutter",
+            "text": "Each person has their own sign-in. A Givebutter admin invites them and chooses what they are allowed to do."
+          },
+          {
+            "label": "Facebook",
+            "text": "People post from their own Facebook account. Someone who already manages the library’s Page adds them."
+          },
+          {
+            "label": "Everything else",
+            "text": "Nobody needs their own account. ChatGPT handles those services."
+          }
+        ],
+        "prompt": "We have a new volunteer who will help with [job]. What access do they need, and how do we add them?",
+        "steps": [
+          "Give the new person only what their job needs.",
+          "Have them read Start here in this academy and send a first message in ChatGPT.",
+          "When someone stops volunteering, remove their Givebutter and Facebook access, change the shared passwords they knew and update the master password list."
         ]
       },
       {
