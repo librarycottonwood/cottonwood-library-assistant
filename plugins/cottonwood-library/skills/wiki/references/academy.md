@@ -106,15 +106,19 @@ Screenshot: ChatGPT’s full browser window, focused on the left sidebar with Ne
 
 **Show or hide the sidebar:** The small panel button beside Search opens or closes this menu. On a narrow screen, open the sidebar to see these choices.
 
-### Chat or Work?
+### If you see Chat and Work
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chat-or-work
 
-Use Chat for questions, ideas and writing. Use Work when you want help carrying out a library task, such as updating the website. You can choose between them in ChatGPT.
+ChatGPT may show two choices at the top of a new chat: Chat and Work. If you see them, choose Work for a library task, such as updating the website. Chat is for questions, ideas and writing.
 
-Screenshot: Full ChatGPT browser window. The Chat and Work choices at the top of a new ChatGPT conversation. Chat is selected in this screenshot.
+Screenshot: The Chat and Work choices, while ChatGPT still shows them.
 
-The Open in ChatGPT buttons in this academy start in Work. They open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details.
+Image description: Full ChatGPT browser window. The Chat and Work choices at the top of a new ChatGPT conversation. Chat is selected in this screenshot.
+
+ChatGPT is removing this choice. If you do not see it, there is nothing to pick. Just send your message.
+
+The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details. While the Chat and Work choice exists, these buttons pick Work for you.
 
 The ChatGPT name at the top left also opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT.
 
@@ -293,9 +297,9 @@ Add an event, correct a page or upload the newsletter.
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/#add-event
 
-Open a new chat, choose Work and describe the event. You can attach a flyer.
+Open a new chat and describe the event. You can attach a flyer. If you see Chat and Work at the top, choose Work first.
 
-Screenshot: ChatGPT in Work mode, with an unsent request to add an event in the message box and the green Send arrow beside it.
+Screenshot: ChatGPT with an unsent request to add an event in the message box and the green Send arrow beside it.
 
 Example message:
 
@@ -325,7 +329,7 @@ Example message:
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/#newsletter-pdf
 
-Choose Work in ChatGPT and attach the newsletter PDF.
+Open a new chat and attach the newsletter PDF. If you see Chat and Work at the top, choose Work first.
 
 Example message:
 
@@ -628,9 +632,9 @@ Example message:
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/when-something-goes-wrong/#stuck-preview
 
-Website changes go best in a chat set to Work. In Chat, ChatGPT sometimes talks about the change and never makes the preview.
+If ChatGPT keeps saying the preview is not ready, start a new chat, attach the file again and repeat your request.
 
-If ChatGPT keeps saying the preview is not ready, start a new chat and choose Work before you send your message. Attach the file again and repeat your request.
+If you see Chat and Work at the top of the new chat, choose Work before you send your message.
 
 A reminder or an hourly check does not make a preview. If ChatGPT offers one for a change it has not made, say no and ask it to make the change now.
 
@@ -638,7 +642,7 @@ Example message:
 
 > Put this on the website and show me the preview. If something stops you, tell me exactly what it is.
 
-- [Chat or Work?](https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chat-or-work)
+- [If you see Chat and Work](https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#chat-or-work)
 
 ### A button or page is broken
 

@@ -231,16 +231,18 @@ export const lessons: Lesson[] = [
       },
       {
         "id": "chat-or-work",
-        "title": "Chat or Work?",
+        "title": "If you see Chat and Work",
         "text": [
-          "Use Chat for questions, ideas and writing. Use Work when you want help carrying out a library task, such as updating the website. You can choose between them in ChatGPT.",
-          "The Open in ChatGPT buttons in this academy start in Work. They open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details.",
+          "ChatGPT may show two choices at the top of a new chat: Chat and Work. If you see them, choose Work for a library task, such as updating the website. Chat is for questions, ideas and writing.",
+          "ChatGPT is removing this choice. If you do not see it, there is nothing to pick. Just send your message.",
+          "The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details. While the Chat and Work choice exists, these buttons pick Work for you.",
           "The ChatGPT name at the top left also opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT."
         ],
         "screenshots": [
           {
             "key": "academyChatgptWindow",
             "alt": "Full ChatGPT browser window. The Chat and Work choices at the top of a new ChatGPT conversation. Chat is selected in this screenshot.",
+            "caption": "The Chat and Work choices, while ChatGPT still shows them.",
             "view": "modes",
             "afterParagraph": 1
           }
@@ -537,12 +539,12 @@ export const lessons: Lesson[] = [
           {
             "key": "academyWebsiteRequest",
             "view": "website-request",
-            "alt": "ChatGPT in Work mode, with an unsent request to add an event in the message box and the green Send arrow beside it."
+            "alt": "ChatGPT with an unsent request to add an event in the message box and the green Send arrow beside it."
           }
         ],
         "title": "Add an event",
         "text": [
-          "Open a new chat, choose Work and describe the event. You can attach a flyer."
+          "Open a new chat and describe the event. You can attach a flyer. If you see Chat and Work at the top, choose Work first."
         ],
         "prompt": "Add an event to the library website. Ask me for the details you need.",
         "steps": [
@@ -573,7 +575,7 @@ export const lessons: Lesson[] = [
         ],
         "title": "Add the newsletter",
         "text": [
-          "Choose Work in ChatGPT and attach the newsletter PDF."
+          "Open a new chat and attach the newsletter PDF. If you see Chat and Work at the top, choose Work first."
         ],
         "prompt": "Add this as the latest newsletter on the website. Keep the older issues too.",
         "steps": [
@@ -920,14 +922,14 @@ export const lessons: Lesson[] = [
         "id": "stuck-preview",
         "title": "A preview never arrives",
         "text": [
-          "Website changes go best in a chat set to Work. In Chat, ChatGPT sometimes talks about the change and never makes the preview.",
-          "If ChatGPT keeps saying the preview is not ready, start a new chat and choose Work before you send your message. Attach the file again and repeat your request.",
+          "If ChatGPT keeps saying the preview is not ready, start a new chat, attach the file again and repeat your request.",
+          "If you see Chat and Work at the top of the new chat, choose Work before you send your message.",
           "A reminder or an hourly check does not make a preview. If ChatGPT offers one for a change it has not made, say no and ask it to make the change now."
         ],
         "prompt": "Put this on the website and show me the preview. If something stops you, tell me exactly what it is.",
         "links": [
           {
-            "label": "Chat or Work?",
+            "label": "If you see Chat and Work",
             "href": "/academy/chatgpt-tour/#chat-or-work"
           }
         ]
