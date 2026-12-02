@@ -22,22 +22,26 @@ export async function getStaticPaths() {
 }
 interface Props { post: LibraryPost; }
 const { post } = Astro.props;
+const isChristmasMailer = post.id === 'cozy-books-christmas-cheer-and-a-chance-to-help';
 const { programs } = await contentRepository.getHome();
 const related = post.eventIds?.length ? upcomingEvents(await contentRepository.getEvents()).filter(event => event.documentId && post.eventIds!.includes(event.documentId)).map(event => ({ ...event, image: eventPhoto(event, programs) })) : [];
 const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
 const date = postDate(post);
 ---
 <BaseLayout title={`${post.title} | Cottonwood Community Library`} description={post.summary} image={post.image} type="article" schema={[articleNode(post, { url: new URL(Astro.url.pathname, SITE_URL).href })]}>
-  <PageTitle title={post.title} trail={[eventsLink]}>
+  <PageTitle title={post.title} trail={[eventsLink]} compact={isChristmasMailer}>
     {date && <time datetime={post.publishedAt ?? undefined}>{date}</time>}
   </PageTitle>
-  {post.image && <WideImage image={post.image} first />}
-  <Section width="text" align="start">
+  {!isChristmasMailer && post.image && <WideImage image={post.image} first />}
+  {!isChristmasMailer && <Section width="text" align="start">
     <Prose blocks={post.body} paragraphs={post.paragraphs} />
     {post.externalUrl && <Button href={post.externalUrl} iconEnd="external">Read at {post.sourceLabel ?? 'the source'}</Button>}
-  </Section>
-  {post.gallery && post.gallery.length > 0 && <Section title="Photos" headingId="photos-heading">
-    <Gallery images={post.gallery} />
+  </Section>}
+  {post.gallery && post.gallery.length > 0 && <Section title={isChristmasMailer ? undefined : "Photos"} headingId={isChristmasMailer ? undefined : "photos-heading"}>
+    <Gallery
+      columns={isChristmasMailer ? 1 : 3}
+      images={isChristmasMailer ? post.gallery.map(image => ({ ...image, caption: undefined, fit: 'contain' })) : post.gallery}
+    />
   </Section>}
   {related.length > 0 && <Section title="Related events" headingId="related-heading">
     <EventCards events={related} programs={programs} fill={false} />
