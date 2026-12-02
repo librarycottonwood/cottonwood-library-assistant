@@ -19,7 +19,7 @@ Content reviewed: December 1, 2026. These are lesson instructions, not proof of 
 
 - [Update the website](https://www.cottonwoodcommunitylibrary.com/academy/preview-and-save/): Add an event, correct a page or upload the newsletter.
 - [Newsletters and donations](https://www.cottonwoodcommunitylibrary.com/academy/everyday-jobs/): Send the newsletter, find subscribers and work with donation records.
-- [Social posts with Buffer](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/): Prepare and schedule posts, and connect the library’s social accounts.
+- [Facebook posts](https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/): Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.
 - [Closures and problems](https://www.cottonwoodcommunitylibrary.com/academy/when-something-goes-wrong/): Post a closure, cancel an event or ask for help with the website.
 - [Examples](https://www.cottonwoodcommunitylibrary.com/academy/practice-with-a-buddy/): Choose an idea to open a ready-written message in ChatGPT. Read it, then send it.
 - [Accounts and websites](https://www.cottonwoodcommunitylibrary.com/academy/accounts-and-tools/): The websites you may use, who manages the accounts and how to add a person.
@@ -154,7 +154,7 @@ Screenshot: ChatGPT Library with Suggested, Favorites, Folders, Images and All t
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/chatgpt-tour/#plugins
 
-Plugins let ChatGPT work with other services. For example, the library’s Buffer connection lets it prepare social posts, and its website tools help it make website updates.
+Plugins let ChatGPT work with other services. For example, the library’s Buffer connection lets it post to Facebook, and its website tools help it make website updates.
 
 Screenshot: ChatGPT Plugins page with Plugins and Skills tabs, the Installed row, and Public and Personal directory tabs.
 
@@ -276,7 +276,7 @@ Section: https://www.cottonwoodcommunitylibrary.com/academy/library-assistant/#o
 
 Ask ChatGPT to write a newsletter email, then send it from Givebutter’s Engage section.
 
-For Facebook, ask ChatGPT to prepare a draft in Buffer. Review the post there and choose when to publish it.
+For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page.
 
 For donation totals or website visits, ask for a report and give the dates.
 
@@ -433,17 +433,17 @@ Example message:
 
 > How much did the library receive in donations last month, and how many people visited the website?
 
-## Social posts with Buffer
+## Facebook posts
 
 Page: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/
 
-Prepare and schedule posts, and connect the library’s social accounts.
+Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.
 
 ### Make a Facebook post
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#facebook
 
-ChatGPT helps write the post. Buffer is where you review it and choose when it appears on Facebook.
+ChatGPT writes the post and shows it to you. When you say yes, it posts to the library’s Facebook Page. You do not need to open any other website.
 
 Example message:
 
@@ -451,48 +451,27 @@ Example message:
 
 1. Read the post ChatGPT writes and ask for any changes.
 
-2. Ask ChatGPT to put it in Buffer as a draft. If it cannot connect, copy the text and create the post in Buffer yourself.
+2. Say yes to post it now. To post it later, give the day and time, such as “post it Friday at 9 in the morning”.
 
-Screenshot: Under Publish, use Drafts for unfinished posts, Queue for scheduled posts and Sent for published posts.
+3. ChatGPT tells you when the post is on Facebook, or when it is set to appear.
 
-Image description: Buffer’s library Facebook channel with Publish selected in the left menu and Queue, Drafts and Sent tabs across the top.
+### Comments, corrections and Instagram
 
-3. In Buffer, choose Publish, then Drafts.
+Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#after-posting
 
-4. Open the post to check the text, photo and Facebook preview.
+To answer a comment or fix a post that is already up, open the post on Facebook. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask.
 
-- [Open Buffer](https://publish.buffer.com/)
-- [Finding drafts and sent posts in Buffer](https://support.buffer.com/articles/how-to-use-the-all-channels-view-in-buffer-oqqE4Sdf3T)
+Instagram is not connected yet. ChatGPT gives you the Instagram wording, and you post it in Instagram yourself.
 
-### Check the post in Buffer
+Example message:
 
-Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-editor
-
-Open your draft in Buffer. If you are making the post yourself, click New Post and paste in the text from ChatGPT.
-
-Screenshot: Buffer’s Create Post window with the library Facebook channel selected, a blank message area, photo upload, Facebook Preview and Save Draft controls.
-
-1. Check that the library’s Facebook picture is selected at the top of the editor.
-
-2. Read the text and check the Facebook Preview on the right. To add a photo, choose select a file.
-
-3. Choose Save Draft if you want to finish later, or continue below to choose when to publish.
-
-### Choose when the post appears
-
-Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-timing
-
-Screenshot: Buffer’s posting-time menu open beside the publishing button, showing Next Available, Prioritize, Now, and Set Date and Time.
-
-1. Open the timing menu near the bottom right of the editor. It may say Next Available.
-
-2. Choose Now to post today, or Set Date and Time to pick a particular time.
-
-3. Check your choice, then use the button beside the timing menu to publish or schedule the post.
+> Someone left this comment on our Facebook post. Help me write a friendly reply: [paste the comment]
 
 ### Add another social account
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-connect
+
+Buffer is the service that lets ChatGPT post to Facebook. Only the main person for the accounts needs to open it, and only to add a social account or repair its connection.
 
 Buffer calls each connected social account a channel. Connecting an account requires administrator access in Buffer and permission to manage that social account.
 
@@ -515,12 +494,6 @@ Screenshot: Buffer’s Connect a New Channel window showing choices including In
 - [Open Buffer’s channel settings](https://publish.buffer.com/settings/channels)
 - [Buffer’s guide to connecting accounts](https://support.buffer.com/articles/connecting-your-channels-to-buffer-HvWLgAJvL9)
 
-### Choose where a post goes
-
-Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-select-account
-
-In Publish, choose an account to see its Queue, Drafts and Sent posts. In the post editor, check the account pictures at the top before saving or scheduling. Select only the accounts that should receive that post.
-
 ### Reconnect an expired account
 
 Section: https://www.cottonwoodcommunitylibrary.com/academy/facebook-posts/#buffer-reconnect
@@ -533,7 +506,7 @@ If Buffer says a channel needs refreshing, reconnect the existing channel. Refre
 
 3. Sign in with the account that manages the library’s Page or profile and complete the prompts.
 
-4. Return to Buffer and check the connection. Review any failed posts separately: Re-add to Queue schedules them again; Retry Now publishes immediately.
+4. Return to Buffer and check the connection. Then ask ChatGPT whether any posts failed while it was disconnected.
 
 - [Buffer’s guide to refreshing a connection](https://support.buffer.com/articles/refreshing-a-channel-in-buffer-7oDS4jk7l1)
 
@@ -565,7 +538,7 @@ Example message:
 
 1. Check the preview, then ask ChatGPT to save it.
 
-2. Need a Facebook post too? Ask ChatGPT to write one, then check the draft in Buffer.
+2. Need a Facebook post too? Ask ChatGPT to write one, then say yes to post it.
 
 ### Cancel or move an event
 
@@ -798,7 +771,7 @@ Most library work happens in the library’s one ChatGPT account. A new voluntee
 
 The library’s ChatGPT plan has one sign-in that everyone shares, so there are no extra seats to add. If the board ever wants a separate ChatGPT sign-in for each person, that is a different plan. Ask ChatGPT before changing anything, so the library’s plugin, connections and scheduled tasks keep working.
 
-**ChatGPT and Buffer:** Shared library sign-ins. The board shares them from the master password list.
+**ChatGPT:** A shared library sign-in. The board shares it from the master password list.
 
 **Givebutter:** Each person has their own sign-in. A Givebutter admin invites them and chooses what they are allowed to do.
 
@@ -840,7 +813,7 @@ Keeps donations, fundraisers and the newsletter mailing list. Its Engage section
 
 #### Buffer
 
-Keeps Facebook posts ready for you to check, publish or schedule.
+Connects ChatGPT to the library’s Facebook Page. Open it only to add a social account or repair its connection.
 
 [Open Buffer](https://publish.buffer.com/)
 
@@ -986,7 +959,7 @@ In Givebutter, open Transactions → New Transaction. Choose the fundraiser and 
 
 ### Post on Facebook
 
-Ask ChatGPT to write the post. If Buffer is connected, ask it to save a draft there. Open Buffer → Publish → Drafts to review and publish it.
+Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page.
 
 ### Announce a closure
 

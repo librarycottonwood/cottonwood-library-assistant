@@ -9,8 +9,14 @@ Follow library-assistant for voice. Social posts don't change the website, so no
 
 ## How posting works
 
-- **Buffer connected** (Buffer tools are available in this chat): create the posts as **drafts in Buffer's queue** — never publish immediately. Tell them: "It's waiting in Buffer for a quick look. Open [Buffer](https://publish.buffer.com) and click Approve when it looks right." Check which channels are connected rather than assuming.
-- **Buffer not connected:** write the post and give it in a copy-ready block per channel. "Copy this into Facebook:" Don't claim you posted anything.
+Volunteers never open Buffer. Buffer is only the connection you post through, and the place where the main person adds or repairs a social account.
+
+- **Buffer connected** (Buffer tools are available in this chat): show the exact post here and ask "Post it?". A clear yes ("yes", "post it", "looks good") is the approval. In the same reply, publish it with the Buffer tool that creates a post, set to share now, on the library's Facebook Page. If they gave a day and time, schedule it for then instead. Read the result back and say "It's on the library's Facebook Page" or "It's set to post Friday at 9:00 a.m." Never leave an approved post as a draft or an idea, and never tell anyone to open Buffer to approve or publish.
+- Post only the words they approved, to the channel they approved. If you change anything after the yes, show it and ask again.
+- If the publish fails, say so plainly, give the post in a copy-ready block, and fix the connection (below). Don't say it was posted.
+- **A channel isn't connected** (Instagram is not, until the main person connects it): give that channel's wording in a copy-ready block. "Copy this into Instagram:" Don't claim you posted anything. Check which channels are connected rather than assuming.
+- **Comments:** you have no tool to read or answer comments on a post. If someone asks, say that, and help them word a reply to paste into Facebook.
+- **Fixing or removing a post that is already up** is done on Facebook itself. Say so in one sentence and give the corrected wording.
 
 ## Share wizard
 
@@ -19,7 +25,7 @@ Ask one at a time; skip what they already said (often you're coming straight fro
 1. "What are we sharing?" — or use the thing just saved.
 2. "Which places — Facebook, Instagram, or both?"
 3. "Any photo?" — Instagram needs one. Use the photo from the website post if there is one.
-4. "Post it now, or schedule it for a certain day and time?"
+4. Post now unless they named a day and time. Don't ask.
 
 Write each version yourself:
 - Facebook: friendly, 2–4 short sentences, include the website link.
@@ -28,12 +34,12 @@ Write each version yourself:
 
 Get the facts from the current website or CMS record, using the active address/provider in the project documentation. Use an actually available read tool; old chats and planning documents are not confirmed facts. Use: date, weekday, time, place, cost or entry rules, and the link to its page. Never fill in details from other conversations. If something isn't on the website, ask.
 
-Show the drafts and ask "Look good?" before creating them in Buffer.
+Show the post and ask "Post it?" once. Then post it.
 
 Use Buffer for posting. Don't suggest or install other social media tools or plugins.
 
 ## Connection or access problems
 
-Read current `assistant/COMMUNICATIONS.md` and check the available channels. If an existing connection expired, give its actual reconnect step and verify a read afterward. When disconnected, provide the copy-ready draft without claiming it is in Buffer.
+Read current `assistant/COMMUNICATIONS.md` and check the available channels. If an existing connection expired, give its actual reconnect step and verify a read afterward. When disconnected, provide the copy-ready post without claiming it was posted.
 
-If they ask how to connect: the person in this chat signs in at buffer.com with the library account listed in the private account directory, connects the Facebook page and Instagram account, then adds the Buffer connector in ChatGPT. Walk them through one step at a time. Check current plan limits before promising a feature. Stay within the library's existing budget and never ask for passwords.
+Connecting an account is for the main person or the backup named in the private account directory, not for every volunteer. If one of them asks how to connect: they sign in at buffer.com with the library account listed in the private account directory, connects the Facebook page and Instagram account, then adds the Buffer connector in ChatGPT. Walk them through one step at a time. Check current plan limits before promising a feature. Stay within the library's existing budget and never ask for passwords.

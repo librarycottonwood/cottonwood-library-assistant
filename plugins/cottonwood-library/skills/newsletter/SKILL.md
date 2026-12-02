@@ -17,7 +17,7 @@ When someone asks how many subscribers the newsletter has, count this list live 
 
 Show the exact draft and audience before a send. Check actual tools: the official Givebutter connection is documented for read access, not email sending. Without a supported write tool, prepare the copy and give the actual Engage link from `assistant/COMMUNICATIONS.md` for final review/sending. Never claim a draft was saved in Givebutter, scheduled or delivered without readback. Do not create a recurring cadence or send to all contacts from a general request to set up newsletters.
 
-For a combined request, finish and verify the website issue first, then use its link in the email and an optional Buffer social draft. For signup or sender problems, inspect the current setup and give one next step; do not ask for passwords or create another mailing service.
+For a combined request, finish and verify the website issue first, then use its link in the email and an optional Facebook post (social skill). For signup or sender problems, inspect the current setup and give one next step; do not ask for passwords or create another mailing service.
 
 ## New issue wizard
 

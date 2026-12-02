@@ -4,7 +4,7 @@ import LessonIcon from './LessonIcon.astro';
 import { lessons, academyGroups } from '../../pages/academy/_guide';
 interface Props { active?: string; idPrefix: string; }
 const { active, idPrefix } = Astro.props;
-const navTitles: Record<string, string> = { 'facebook-posts': 'Social posts (Buffer)', 'start-here': 'Your first chat', 'preview-and-save': 'Website updates', 'everyday-jobs': 'Newsletters & donations' };
+const navTitles: Record<string, string> = { 'facebook-posts': 'Facebook posts', 'start-here': 'Your first chat', 'preview-and-save': 'Website updates', 'everyday-jobs': 'Newsletters & donations' };
 ---
             <a href="/academy/" aria-current={active === 'home' ? 'page' : undefined}><House size={18} aria-hidden="true" /><span>Overview</span></a>
             {academyGroups.map(group => <section class="lesson-nav-group" aria-labelledby={`${idPrefix}-${group.id}`}>

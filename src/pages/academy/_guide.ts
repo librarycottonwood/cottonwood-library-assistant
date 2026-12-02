@@ -132,7 +132,7 @@ export const services = [
     "id": "buffer",
     "group": "daily",
     "name": "Buffer",
-    "purpose": "Keeps Facebook posts ready for you to check, publish or schedule.",
+    "purpose": "Connects ChatGPT to the library’s Facebook Page. Open it only to add a social account or repair its connection.",
     "href": "https://publish.buffer.com/",
     "label": "Open Buffer"
   }
@@ -316,7 +316,7 @@ export const lessons: Lesson[] = [
         "id": "plugins",
         "title": "Plugins and Skills: connected tools",
         "text": [
-          "Plugins let ChatGPT work with other services. For example, the library’s Buffer connection lets it prepare social posts, and its website tools help it make website updates."
+          "Plugins let ChatGPT work with other services. For example, the library’s Buffer connection lets it post to Facebook, and its website tools help it make website updates."
         ],
         "items": [
           {
@@ -510,7 +510,7 @@ export const lessons: Lesson[] = [
         "title": "Email, Facebook and reports",
         "text": [
           "Ask ChatGPT to write a newsletter email, then send it from Givebutter’s Engage section.",
-          "For Facebook, ask ChatGPT to prepare a draft in Buffer. Review the post there and choose when to publish it.",
+          "For Facebook, ask ChatGPT to write the post. When you say yes, it posts to the library’s Page.",
           "For donation totals or website visits, ask for a report and give the dates."
         ],
         "links": [
@@ -707,84 +707,36 @@ export const lessons: Lesson[] = [
   },
   {
     "slug": "facebook-posts",
-    "title": "Social posts with Buffer",
-    "summary": "Prepare and schedule posts, and connect the library’s social accounts.",
+    "title": "Facebook posts",
+    "summary": "Ask ChatGPT for a post, say yes, and it goes on the library’s Facebook Page.",
     "parts": [
       {
         "id": "facebook",
-        "screenshots": [
-          {
-            "key": "academyBufferQueue",
-            "view": "buffer-queue",
-            "caption": "Under Publish, use Drafts for unfinished posts, Queue for scheduled posts and Sent for published posts.",
-            "alt": "Buffer’s library Facebook channel with Publish selected in the left menu and Queue, Drafts and Sent tabs across the top.",
-            "beforeStep": 3
-          }
-        ],
         "title": "Make a Facebook post",
         "text": [
-          "ChatGPT helps write the post. Buffer is where you review it and choose when it appears on Facebook."
+          "ChatGPT writes the post and shows it to you. When you say yes, it posts to the library’s Facebook Page. You do not need to open any other website."
         ],
         "prompt": "Write a Facebook post about this: [page link].",
         "steps": [
           "Read the post ChatGPT writes and ask for any changes.",
-          "Ask ChatGPT to put it in Buffer as a draft. If it cannot connect, copy the text and create the post in Buffer yourself.",
-          "In Buffer, choose Publish, then Drafts.",
-          "Open the post to check the text, photo and Facebook preview."
-        ],
-        "links": [
-          {
-            "label": "Open Buffer",
-            "href": "https://publish.buffer.com/"
-          },
-          {
-            "label": "Finding drafts and sent posts in Buffer",
-            "href": "https://support.buffer.com/articles/how-to-use-the-all-channels-view-in-buffer-oqqE4Sdf3T"
-          }
+          "Say yes to post it now. To post it later, give the day and time, such as “post it Friday at 9 in the morning”.",
+          "ChatGPT tells you when the post is on Facebook, or when it is set to appear."
         ]
       },
       {
-        "id": "buffer-editor",
-        "title": "Check the post in Buffer",
+        "id": "after-posting",
+        "title": "Comments, corrections and Instagram",
         "text": [
-          "Open your draft in Buffer. If you are making the post yourself, click New Post and paste in the text from ChatGPT."
+          "To answer a comment or fix a post that is already up, open the post on Facebook. ChatGPT cannot see or answer comments. It can help you word a reply: paste the comment and ask.",
+          "Instagram is not connected yet. ChatGPT gives you the Instagram wording, and you post it in Instagram yourself."
         ],
-        "steps": [
-          "Check that the library’s Facebook picture is selected at the top of the editor.",
-          "Read the text and check the Facebook Preview on the right. To add a photo, choose select a file.",
-          "Choose Save Draft if you want to finish later, or continue below to choose when to publish."
-        ],
-        "screenshots": [
-          {
-            "key": "academyBufferEditor",
-            "view": "buffer-editor",
-            "alt": "Buffer’s Create Post window with the library Facebook channel selected, a blank message area, photo upload, Facebook Preview and Save Draft controls.",
-            "beforeStep": 1
-          }
-        ]
-      },
-      {
-        "id": "buffer-timing",
-        "title": "Choose when the post appears",
-        "text": [],
-        "steps": [
-          "Open the timing menu near the bottom right of the editor. It may say Next Available.",
-          "Choose Now to post today, or Set Date and Time to pick a particular time.",
-          "Check your choice, then use the button beside the timing menu to publish or schedule the post."
-        ],
-        "screenshots": [
-          {
-            "key": "academyBufferTiming",
-            "view": "buffer-timing",
-            "alt": "Buffer’s posting-time menu open beside the publishing button, showing Next Available, Prioritize, Now, and Set Date and Time.",
-            "beforeStep": 1
-          }
-        ]
+        "prompt": "Someone left this comment on our Facebook post. Help me write a friendly reply: [paste the comment]"
       },
       {
         "id": "buffer-connect",
         "title": "Add another social account",
         "text": [
+          "Buffer is the service that lets ChatGPT post to Facebook. Only the main person for the accounts needs to open it, and only to add a social account or repair its connection.",
           "Buffer calls each connected social account a channel. Connecting an account requires administrator access in Buffer and permission to manage that social account."
         ],
         "steps": [
@@ -823,13 +775,6 @@ export const lessons: Lesson[] = [
         ]
       },
       {
-        "id": "buffer-select-account",
-        "title": "Choose where a post goes",
-        "text": [
-          "In Publish, choose an account to see its Queue, Drafts and Sent posts. In the post editor, check the account pictures at the top before saving or scheduling. Select only the accounts that should receive that post."
-        ]
-      },
-      {
         "id": "buffer-reconnect",
         "title": "Reconnect an expired account",
         "text": [
@@ -839,7 +784,7 @@ export const lessons: Lesson[] = [
           "Open Settings, then Channels.",
           "Find the affected account and choose Refresh.",
           "Sign in with the account that manages the library’s Page or profile and complete the prompts.",
-          "Return to Buffer and check the connection. Review any failed posts separately: Re-add to Queue schedules them again; Retry Now publishes immediately."
+          "Return to Buffer and check the connection. Then ask ChatGPT whether any posts failed while it was disconnected."
         ],
         "links": [
           {
@@ -878,7 +823,7 @@ export const lessons: Lesson[] = [
         "prompt": "The library will be closed on [date] because [reason]. Add a notice to the website for that day.",
         "steps": [
           "Check the preview, then ask ChatGPT to save it.",
-          "Need a Facebook post too? Ask ChatGPT to write one, then check the draft in Buffer."
+          "Need a Facebook post too? Ask ChatGPT to write one, then say yes to post it."
         ]
       },
       {
@@ -1127,8 +1072,8 @@ export const lessons: Lesson[] = [
         ],
         "items": [
           {
-            "label": "ChatGPT and Buffer",
-            "text": "Shared library sign-ins. The board shares them from the master password list."
+            "label": "ChatGPT",
+            "text": "A shared library sign-in. The board shares it from the master password list."
           },
           {
             "label": "Givebutter",
@@ -1258,7 +1203,7 @@ export const quickReference = [
   ],
   [
     "Post on Facebook",
-    "Ask ChatGPT to write the post. If Buffer is connected, ask it to save a draft there. Open Buffer → Publish → Drafts to review and publish it."
+    "Ask ChatGPT to write the post. Read it, then say yes. It posts to the library’s Facebook Page."
   ],
   [
     "Announce a closure",
