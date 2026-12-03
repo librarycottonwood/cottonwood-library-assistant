@@ -73,6 +73,14 @@ const schema = programEventNodes(program, sessions, { url: new URL(Astro.url.pat
       <Button href={library.catalogUrl} icon="book">Browse the catalog</Button>
     </Stack>
   </Split>
+  {program.id === 'book-club' && <Section title="Book Club reading list" headingId="reading-list-heading" width="text">
+    <DetailList label="Book Club reading list" items={[
+      { label: 'December 17, 2026', value: 'The Mistletoe Promise by Richard Paul Evans' },
+      { label: 'January 21, 2027', value: 'Mad Mabel by Sally Hepworth' },
+      { label: 'February 18, 2027', value: 'Whistler by Ann Patchett' },
+      { label: 'March 18, 2027', value: 'Yesteryear by Caro Claire Burke' },
+    ]} />
+  </Section>}
   {gallery.length > 0 && <Section title="Photos" headingId="photos-heading">
     <Gallery images={gallery} />
   </Section>}
