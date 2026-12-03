@@ -971,6 +971,8 @@ interface Props {
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
   gap?: Space;
+  /** Crayon cottonwood branches reaching in from both page edges on wide screens. For an open, short band like the home page search; at most once per page. */
+  edges?: boolean;
   /** Continues the block above (Service View's line under its photo): no space on top, only the block's own space below. */
   continues?: boolean;
   id?: string;

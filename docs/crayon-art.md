@@ -12,6 +12,7 @@ The transparent PNGs were prepared through `pnpm image:prepare`; `src/content/im
 | `crayon-community.png` | Above the homepage community heading; four children holding hands |
 | `crayon-volunteers.png` | Above the Support Us volunteer heading, matching the homepage community block |
 | `crayon-footer.png` | Footer reading scene, beside the links and contact details on desktop |
+| `crayon-edge-left.png`, `crayon-edge-right.png` | Cottonwood branches running off the page edges beside the homepage catalog search, 1408px and wider only (`Section edges`); prompts in `docs/crayon-edge-prompts.json` |
 
 The original prompt set is in `docs/crayon-art-prompts.json`; the holding-hands scene and its reading-scene style reference are documented in `docs/crayon-community-prompt.json`. The computer and footer scenes are documented in `docs/crayon-services-footer-prompts.json`. The direction is very simple original comic children, wobbly graphite crayon outlines, sparse indigo and pale green color, transparent background and no lettering. The earlier playing scene is no longer shipped; the reading pair now accompanies events.
 
