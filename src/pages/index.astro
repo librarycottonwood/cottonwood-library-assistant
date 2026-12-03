@@ -62,7 +62,7 @@ const featuredDate = featured && new Intl.DateTimeFormat('en-US', { month: 'long
     <HeroContacts slot="caption" address={`${library.address}, Cottonwood`} directionsHref={library.directionsUrl} phone={library.phone} phoneHref={library.phoneHref} />
   </Split>
 
-  <Section continues edges>
+  <Section continues edges="branches">
     <CatalogSearch href={library.catalogUrl} data-analytics-event="catalog_quick" />
     <QuickLinks items={[
       { title: 'Hours & directions', href: '/visit/', icon: 'clock' },

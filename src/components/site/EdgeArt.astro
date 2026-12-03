@@ -1,0 +1,41 @@
+---
+/**
+ * @component EdgeArt
+ * @internal
+ * A pair of crayon drawings that run off the left and right page edges beside a narrow, centered band. They are related, not mirrored.
+ * @use Section `edges` (home catalog search) and the shared newsletter panel. Wide screens only (1408px and up), sized to the open space beside the content.
+ * @avoid Bands with photos (Latest news, cards), article or event text, forms other than the newsletter, or more than two sets on one page.
+ * @example
+ * <Section continues edges="branches">…</Section>
+ */
+import Image from '../OptimizedImage.astro';
+import branchesLeft from '../../assets/images/crayon-edge-left.png';
+import branchesRight from '../../assets/images/crayon-edge-right.png';
+import mailLeft from '../../assets/images/crayon-mail-left.png';
+import mailRight from '../../assets/images/crayon-mail-right.png';
+export type EdgeArtSet = 'branches' | 'mail';
+interface Props {
+  art: EdgeArtSet;
+}
+const { art } = Astro.props;
+const sets = {
+  branches: { left: branchesLeft, right: branchesRight },
+  mail: { left: mailLeft, right: mailRight },
+};
+const { left, right } = sets[art];
+---
+<span class:list={['edge', 'edge-start', `edge-${art}`]} aria-hidden="true"><Image src={left} alt="" width={480} widths={[240, 480]} sizes="22rem" loading="lazy" /></span>
+<span class:list={['edge', 'edge-end', `edge-${art}`]} aria-hidden="true"><Image src={right} alt="" width={480} widths={[240, 480]} sizes="16rem" loading="lazy" /></span>
+<style>
+  /* The parent band sets position: relative. Each set names its content width so the art fills only the open margin. */
+  .edge { display: none; }
+  @media (min-width: 88rem) {
+    .edge { --edge-content: 60rem; --edge-room: calc((100vw - var(--edge-content)) / 2); display: block; position: absolute; pointer-events: none; }
+    .edge :global(img) { display: block; inline-size: 100%; block-size: auto; }
+    .edge-start { left: 0; bottom: var(--space-md); inline-size: min(22rem, calc(var(--edge-room) - 1rem)); }
+    .edge-end { right: 0; top: 0; inline-size: min(15rem, calc(var(--edge-room) - 2rem)); }
+    .edge-mail { --edge-content: 57.5rem; }
+    .edge-mail.edge-start { top: var(--space-lg); bottom: auto; inline-size: min(16rem, calc(var(--edge-room) - 2rem)); }
+    .edge-mail.edge-end { top: auto; bottom: var(--space-lg); inline-size: min(18rem, calc(var(--edge-room) - 2rem)); }
+  }
+</style>

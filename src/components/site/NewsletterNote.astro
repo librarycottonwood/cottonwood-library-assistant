@@ -2,12 +2,13 @@
 /**
  * @component NewsletterNote
  * @internal
- * A folded-paper newsletter signup with the book-carrying child peeking over its top edge.
+ * A folded-paper newsletter signup with the book-carrying child peeking over its top edge, and crayon paper and pencil running off the page edges on wide screens.
  * @use SiteFooter adds this once to every page, with the existing newsletter form and wording.
  * @avoid Additional forms, decoration behind text, or clipping the form's focus outlines and result messages.
  * @example
  * <NewsletterNote email={library.email} />
  */
+import EdgeArt from './EdgeArt.astro';
 import Heading from './Heading.astro';
 import IconLink from './IconLink.astro';
 import LibraryIllustration from './LibraryIllustration.astro';
@@ -17,6 +18,7 @@ interface Props { email: string; }
 const { email } = Astro.props;
 ---
 <section class="newsletter-section" aria-labelledby="newsletter-heading">
+  <EdgeArt art="mail" />
   <div class="newsletter-note" data-motion="rise">
     <div class="note-paper" aria-hidden="true"></div>
     <div class="note-fold" aria-hidden="true"></div>
@@ -30,7 +32,7 @@ const { email } = Astro.props;
   </div>
 </section>
 <style>
-  .newsletter-section { padding: var(--section-space) var(--page-inset); }
+  .newsletter-section { position: relative; padding: var(--section-space) var(--page-inset); }
   .newsletter-note { --note-fold-size: clamp(2.5rem, 3.75vw, 3.75rem); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); width: 100%; max-width: var(--width-text); margin-inline: auto; }
   .note-paper { position: absolute; z-index: -1; inset-block-start: var(--space-lg); inset-block-end: 0; inset-inline: 0; border: var(--border-thin) solid var(--color-primary-soft); border-radius: .5rem; background: var(--color-surface); clip-path: polygon(0 0, calc(100% - var(--note-fold-size)) 0, 100% var(--note-fold-size), 100% 100%, 0 100%); pointer-events: none; }
   .note-fold { position: absolute; z-index: -1; inset-block-start: var(--space-lg); inset-inline-end: 0; width: var(--note-fold-size); height: var(--note-fold-size); background: var(--color-primary-soft); clip-path: polygon(0 0, 100% 100%, 0 100%); pointer-events: none; }

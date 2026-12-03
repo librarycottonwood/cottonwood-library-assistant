@@ -13,9 +13,7 @@
 import Heading from './Heading.astro';
 import LibraryIllustration from './LibraryIllustration.astro';
 import LeafAccent from './LeafAccent.astro';
-import Image from '../OptimizedImage.astro';
-import edgeLeft from '../../assets/images/crayon-edge-left.png';
-import edgeRight from '../../assets/images/crayon-edge-right.png';
+import EdgeArt, { type EdgeArtSet } from './EdgeArt.astro';
 import type { Space } from '../../design-system/tokens';
 interface Props {
   /** Section heading (h2). Leave out and put your own Heading in the slot if you need markup inside it. */
@@ -32,16 +30,16 @@ interface Props {
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
   gap?: Space;
-  /** Crayon cottonwood branches reaching in from both page edges on wide screens. For an open, short band like the home page search; at most once per page. */
-  edges?: boolean;
+  /** Crayon drawings running off both page edges on wide screens, for a short, narrow, open band: branches beside the home search. */
+  edges?: EdgeArtSet;
   /** Continues the block above (Service View's line under its photo): no space on top, only the block's own space below. */
   continues?: boolean;
   id?: string;
 }
-const { title, illustration, leaf, headingId, align = 'center', width = 'content', gap, continues = false, edges = false, id } = Astro.props;
+const { title, illustration, leaf, headingId, align = 'center', width = 'content', gap, continues = false, edges, id } = Astro.props;
 ---
-<section id={id} aria-labelledby={headingId} class:list={['section', { continues, edges }]}>
-  {edges && <><span class="edge edge-start" aria-hidden="true"><Image src={edgeLeft} alt="" width={480} widths={[240, 480]} sizes="24rem" loading="lazy" /></span><span class="edge edge-end" aria-hidden="true"><Image src={edgeRight} alt="" width={320} widths={[160, 320]} sizes="15rem" loading="lazy" /></span></>}
+<section id={id} aria-labelledby={headingId} class:list={['section', { continues, 'has-edges': edges }]}>
+  {edges && <EdgeArt art={edges} />}
   <div data-gap={gap} data-motion="group" class:list={['section-inner', `align-${align}`, `width-${width}`]}>
     {title && (illustration || leaf
       ? <div class:list={['illustrated-heading', { 'leaf-heading': !illustration && leaf }]}>
@@ -55,16 +53,7 @@ const { title, illustration, leaf, headingId, align = 'center', width = 'content
 <style>
   .section { padding: var(--section-space) var(--page-inset); }
   .continues { padding-block-start: 0; }
-  /* Edge flourishes: only where the page is wide enough to leave open space beside the content. */
-  .edges { position: relative; }
-  .edge { display: none; }
-  @media (min-width: 88rem) {
-    .edge { display: block; position: absolute; color: var(--color-primary); pointer-events: none; }
-    .edge :global(img) { display: block; inline-size: 100%; block-size: auto; }
-    /* A long branch low on the left, a twig with a book higher on the right: related, not mirrored. */
-    .edge-start { left: 0; bottom: var(--space-md); inline-size: min(22rem, calc((100vw - 60rem) / 2 - 1rem)); }
-    .edge-end { right: 0; top: 0; inline-size: min(15rem, calc((100vw - 60rem) / 2 - 2rem)); }
-  }
+  .has-edges { position: relative; }
   .section-inner { display: flex; flex-direction: column; margin-inline: auto; }
   .section-inner:not([data-gap]) { gap: var(--section-gap); }
   .width-content { max-width: var(--width-content); }
