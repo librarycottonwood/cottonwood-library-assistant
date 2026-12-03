@@ -36,11 +36,10 @@ const featured = events[0];
 const featuredImage = featured && eventPhoto(featured, programs);
 const givingPhoto = givingImage ?? home.support.image;
 const serviceLink = (service: typeof services[number]) => service.icon === 'book' ? library.catalogUrl : `/services/#${service.id}`;
-// With no fundraiser or dated event, the hero pill points to the first regular program (Story Time).
+// With no fundraiser, the hero pill points to the first regular program (Story Time).
 const regular = programs[0];
 // The hero shows Story Time; the building photo (the CMS hero image) sits beside the roof fundraiser on Support Us.
 const heroPhoto: LibraryImage = { key: 'storyTimePigBook', alt: 'A volunteer reads a picture book to children gathered on the Story Time cushions.', position: '75% 50%' };
-const featuredShortDate = featured && new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' }).format(new Date(featured.startsAt));
 const featuredDate = featured && new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' }).format(new Date(featured.startsAt));
 ---
 <BaseLayout title="Cottonwood Community Library | Cottonwood, CA" description="Visit your community-supported library in Cottonwood, California. Find hours, books, Story Time, reading groups, and ways to support your local library.">
@@ -49,11 +48,7 @@ const featuredDate = featured && new Intl.DateTimeFormat('en-US', { month: 'long
       <Image slot="start" src={campaign.image ? undefined : fundraiserHouse} image={campaign.image} alt="" width={50} height={50} />
       {campaign.badgeLabel ?? campaign.title}
     </Badge>}
-    {!campaign && featured && featuredImage && <Badge href={featured.href} iconEnd="arrow" data-event-feature-expires={featured.endsAt}>
-      <Image slot="start" image={featuredImage} alt="" width={50} height={50} />
-      Next up: {featured.title} · {featuredShortDate}
-    </Badge>}
-    {!campaign && !featured && regular && <Badge href={`/events/regular/${regular.id}/`} iconEnd="arrow">
+    {!campaign && regular && <Badge href={`/events/regular/${regular.id}/`} iconEnd="arrow">
       <Image slot="start" image={regular.image} alt="" width={50} height={50} />
       {regular.title} · {regular.schedule}
     </Badge>}
