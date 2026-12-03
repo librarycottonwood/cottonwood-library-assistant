@@ -171,6 +171,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [Badge](#badge) | Small pill label: a date, a status, or a short link to a campaign. |
 | [Button](#button) | Pill-shaped call to action. A link when given `href`, otherwise a button element. |
 | [Card](#card) | Photo card with a title and a short description. With `href` the whole card is one link: click anywhere on it, only the title underlines, and the focus ring goes around the whole card. Use inside a Grid. |
+| [CatalogSearch](#catalogsearch) | A wide search-style bar that opens the library catalog in one click. It is a link, not a form: the catalog cannot take a search from another website. |
 | [DetailList](#detaillist) | Rows of a label on the left and a value on the right, with a thin line between rows: opening hours, prices. |
 | [EventCards](#eventcards) | The next upcoming events as Cards with date badges, then regular programs (Story Time, reading groups) to fill any of the `limit` spots left. Built ahead of time, so the visitor's browser hides events after they end, keeps `limit` cards showing, and swaps dates for "Today", "Tomorrow" and "This Friday". The layout follows how many are showing: 1 is one wide card (photo beside text), 2 are centered, 3 or more fill the grid, 0 shows `emptyMessage`. Events with no photo of their own or of their program get a library photo picked by event id, never the hero photo, and never one another card already shows. Regular programs show their next date ("Nov 4 · 11:30 a.m.") worked out from their schedule text; a schedule it can't read shows as written. |
 | [Faq](#faq) | Questions that open to show their answer, with a + that turns into ×. Only one is open at a time (details name=…; with JavaScript the script does it, so both answers can slide). Works without JavaScript (details/summary). |
@@ -195,6 +196,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [PhotoScatter](#photoscatter) | Centered copy among six tilted, overlapping photos of different sizes, placed unevenly: a wide cluster on one side and a looser, taller drift on the other on desktop, and only the start cluster, above the copy, on phones and tablets. |
 | [PostList](#postlist) | News posts as rows: photo on the left; date, title, summary and "Read more" on the right (Figma "Latest News"). Shows the newest few; "Load more news" reveals the rest (all show without JavaScript). |
 | [Prose](#prose) | Longer reading text: paragraphs, subheadings (h2/h3), lists and links, from Sanity rich text, plain paragraphs, or (for site policies kept in code, like Privacy) the slot. Large muted text as on the About and event pages. |
+| [QuickLinks](#quicklinks) | Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones. |
 | [ReadingContent](#readingcontent) | Long-form instructions with shared typography and spacing. |
 | [ReadingHeader](#readingheader) | A compact page title and introduction for guides. |
 | [ReadingPage](#readingpage) | A reading title, content and optional section index. |
@@ -373,6 +375,21 @@ interface Props {
 <Grid as="ul" columns={3}>
   <Card as="li" title="Computers & Wi-Fi" href="/visit/#computers" image={photo}>Public computers and Wi-Fi.</Card>
 </Grid>
+```
+
+### CatalogSearch
+
+`src/components/site/CatalogSearch.astro` — A wide search-style bar that opens the library catalog in one click. It is a link, not a form: the catalog cannot take a search from another website.
+
+- **Use for:** Once on the homepage, centered right below the hero, so people looking for a book find the catalog first.
+- **Don't use for:** Searching this website (use SearchDialog), or a second catalog bar on the same page.
+
+```ts
+interface Props { href: string; /** Placeholder-style text on tablets and desktops; phones show "Search the catalog". */ label?: string; [data: `data-${string}`]: string | undefined; }
+```
+
+```astro
+<CatalogSearch href={library.catalogUrl} />
 ```
 
 ### DetailList
@@ -828,6 +845,21 @@ interface Props {
 ```astro
 <Section width="text" align="start"><Prose blocks={post.body} /></Section>
 <Section width="text" align="start"><Prose paragraphs={story.paragraphs} /></Section>
+```
+
+### QuickLinks
+
+`src/components/site/QuickLinks.astro` — Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones.
+
+- **Use for:** Once on the homepage, below the catalog bar, for the most common reasons people visit: borrowing, hours, events, computers.
+- **Don't use for:** Long descriptions (use Card or LinkCard), more than four links, or tasks that do not have a page yet.
+
+```ts
+interface Props { items: { title: string; href: string; icon: IconName }[]; label?: string; }
+```
+
+```astro
+<QuickLinks items={[{ title: 'Hours & directions', href: '/visit/', icon: 'clock' }]} />
 ```
 
 ### ReadingContent

@@ -62,7 +62,8 @@ function supporterHref(item: SupportUpdate) {
 ---
 <BaseLayout title={`${supportLink.label} | Cottonwood Community Library`} description={home.support.introduction}>
   <PageTitle title={supportLink.label} illustration="community" />
-  {campaign && <Split media="end" panel image={campaign.image ?? photo} headingId="fundraiser-heading" mediaId="fundraiser" data-campaign-only={campaign.endsOn ? '' : undefined} data-campaign-ends={campaign.endsOn}>
+  {/* Without its own photo, the fundraiser shows the building (the CMS hero image), framed on the sign and roofline. */}
+  {campaign && <Split media="end" panel image={campaign.image ?? { ...home.hero.image, position: '8% 50%' }} headingId="fundraiser-heading" mediaId="fundraiser" data-campaign-only={campaign.endsOn ? '' : undefined} data-campaign-ends={campaign.endsOn}>
     <Stack gap="xs">
       <Heading id="fundraiser-heading">{campaign.title}</Heading>
       <Text tone="muted" size="lead">{campaign.description}</Text>
@@ -97,7 +98,7 @@ function supporterHref(item: SupportUpdate) {
     </Stack>
     <Text tone="muted">{volunteer.summary}</Text>
     <Stack direction="row" gap="xs" wrap>
-      <Button href={`/donate/${volunteer.id}/`} variant="accent" icon="user">Volunteer</Button>
+      <Button href={`/donate/${volunteer.id}/`} variant="accent" iconEnd="arrow" screenReaderText="about volunteering">Read more</Button>
       {volunteer.action.download && <Button href={volunteer.action.href} download icon="download">Download form</Button>}
     </Stack>
   </Split>}

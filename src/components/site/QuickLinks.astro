@@ -1,0 +1,29 @@
+---
+/**
+ * @component QuickLinks
+ * Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones.
+ * @use Once on the homepage, below the catalog bar, for the most common reasons people visit: borrowing, hours, events, computers.
+ * @avoid Long descriptions (use Card or LinkCard), more than four links, or tasks that do not have a page yet.
+ * @example
+ * <QuickLinks items={[{ title: 'Hours & directions', href: '/visit/', icon: 'clock' }]} />
+ */
+import type { ComponentProps } from 'astro/types';
+import Icon from '../Icon.astro';
+type IconName = ComponentProps<typeof Icon>['name'];
+interface Props { items: { title: string; href: string; icon: IconName }[]; label?: string; }
+const { items, label = 'Popular' } = Astro.props;
+---
+<nav class="quick-links" aria-label={label}>
+  <ul>
+    {items.map(item => <li><a href={item.href}><Icon name={item.icon} class="quick-links-icon" /><span class="quick-links-title">{item.title}</span></a></li>)}
+  </ul>
+</nav>
+<style>
+.quick-links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.quick-links a { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); color: var(--color-text); font-size: var(--text-label); font-weight: var(--weight-semibold); text-align: center; text-decoration-line: none; }
+.quick-links :global(.quick-links-icon) { inline-size: 4rem; block-size: 4rem; stroke-width: 1.25; color: var(--color-primary-ink); fill: var(--color-primary-soft); transition: transform var(--motion-quick) var(--ease-out); }
+.quick-links li:nth-child(even) :global(.quick-links-icon) { fill: var(--color-accent); }
+.quick-links a:hover :global(.quick-links-icon) { transform: translateY(-3px); }
+.quick-links a:hover .quick-links-title { text-decoration-line: underline; }
+@media (min-width: 48rem) { .quick-links ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
