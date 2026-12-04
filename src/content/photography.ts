@@ -66,6 +66,6 @@ export function refreshPhoto(image: LibraryImage): LibraryImage {
     if (image.url.startsWith(prefix)) replacement = byAsset[image.url.slice(prefix.length)];
   } else if (image.key) replacement = byKey[image.key];
   if (!replacement) return image;
-  // Descriptions refer to the chosen photo; retain any separate editorial caption.
-  return { ...replacement, ...(image.caption ? { caption: image.caption } : {}) };
+  // Descriptions refer to the chosen photo; retain any separate editorial caption and a page's own focal point.
+  return { ...replacement, ...(image.caption ? { caption: image.caption } : {}), ...(image.position ? { position: image.position } : {}) };
 }

@@ -13,6 +13,7 @@
 import Heading from './Heading.astro';
 import LibraryIllustration from './LibraryIllustration.astro';
 import LeafAccent from './LeafAccent.astro';
+import EdgeArt, { type EdgeArtSet } from './EdgeArt.astro';
 import type { Space } from '../../design-system/tokens';
 interface Props {
   /** Section heading (h2). Leave out and put your own Heading in the slot if you need markup inside it. */
@@ -29,13 +30,16 @@ interface Props {
   width?: 'content' | 'full' | 'article' | 'text' | 'copy';
   /** Space between heading, content and actions. Defaults to the responsive section gap (20/30/60px). */
   gap?: Space;
+  /** Crayon drawings running off both page edges on wide screens, for a short, narrow, open band: branches beside the home search. */
+  edges?: EdgeArtSet;
   /** Continues the block above (Service View's line under its photo): no space on top, only the block's own space below. */
   continues?: boolean;
   id?: string;
 }
-const { title, illustration, leaf, headingId, align = 'center', width = 'content', gap, continues = false, id } = Astro.props;
+const { title, illustration, leaf, headingId, align = 'center', width = 'content', gap, continues = false, edges, id } = Astro.props;
 ---
-<section id={id} aria-labelledby={headingId} class:list={['section', { continues }]}>
+<section id={id} aria-labelledby={headingId} class:list={['section', { continues, 'has-edges': edges }]}>
+  {edges && <EdgeArt art={edges} />}
   <div data-gap={gap} data-motion="group" class:list={['section-inner', `align-${align}`, `width-${width}`]}>
     {title && (illustration || leaf
       ? <div class:list={['illustrated-heading', { 'leaf-heading': !illustration && leaf }]}>
@@ -49,6 +53,7 @@ const { title, illustration, leaf, headingId, align = 'center', width = 'content
 <style>
   .section { padding: var(--section-space) var(--page-inset); }
   .continues { padding-block-start: 0; }
+  .has-edges { position: relative; }
   .section-inner { display: flex; flex-direction: column; margin-inline: auto; }
   .section-inner:not([data-gap]) { gap: var(--section-gap); }
   .width-content { max-width: var(--width-content); }

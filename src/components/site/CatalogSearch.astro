@@ -1,0 +1,31 @@
+---
+/**
+ * @component CatalogSearch
+ * A wide search-style bar that opens the library catalog in one click. It is a link, not a form: the catalog cannot take a search from another website.
+ * @use Once on the homepage, centered right below the hero, so people looking for a book find the catalog first.
+ * @avoid Searching this website (use SearchDialog), or a second catalog bar on the same page.
+ * @example
+ * <CatalogSearch href={library.catalogUrl} />
+ */
+import Icon from '../Icon.astro';
+interface Props { href: string; /** Placeholder-style text on tablets and desktops; phones show "Search the catalog". */ label?: string; [data: `data-${string}`]: string | undefined; }
+const { href, label = 'Search books, audiobooks and more', ...attributes } = Astro.props;
+---
+<a class="catalog-search" href={href} {...attributes}>
+  <Icon name="search" />
+  <span class="catalog-search-label"><span class="catalog-search-short">Search the catalog</span><span class="catalog-search-long">{label}</span></span>
+  <span class="catalog-search-action"><span class="catalog-search-action-icon"><Icon name="arrow" /></span><span class="catalog-search-action-text">Search</span></span>
+</a>
+<style>
+.catalog-search { display: flex; align-items: center; gap: var(--space-xs); inline-size: 100%; max-inline-size: 60rem; margin-inline: auto; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md); border: var(--border-strong) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-label); text-align: start; text-decoration-line: none; transition: border-color var(--motion-quick) var(--ease-out); }
+.catalog-search:hover { border-color: var(--color-primary); }
+.catalog-search > :global(svg) { inline-size: 1.25em; block-size: 1.25em; flex-shrink: 0; color: var(--color-primary-ink); }
+.catalog-search-label { flex: 1; min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.catalog-search-long { display: none; }
+.catalog-search-action { display: grid; place-items: center; flex-shrink: 0; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-surface); font-size: var(--text-label); font-weight: var(--weight-semibold); }
+.catalog-search-action-icon { display: flex; }
+.catalog-search-action-icon :global(svg) { inline-size: 1.25rem; block-size: 1.25rem; }
+.catalog-search-action-text { display: none; }
+.catalog-search:hover .catalog-search-action { background: var(--color-primary-ink); }
+@media (min-width: 48rem) { .catalog-search { font-size: var(--text-body); } .catalog-search-short { display: none; } .catalog-search-long { display: inline; } .catalog-search-action { display: block; inline-size: auto; block-size: auto; padding: var(--space-sm) var(--space-md); } .catalog-search-action-icon { display: none; } .catalog-search-action-text { display: inline; } }
+</style>
