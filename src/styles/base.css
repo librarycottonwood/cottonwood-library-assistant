@@ -23,18 +23,6 @@
 [hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
-/* Laptops and desktops: spacing is drawn for 1920px and shrinks in step with the window (each value is its 1920px
- * size as a share of the width), so a 1480px laptop gets the same proportions as a 1920px screen instead of
- * 1920-sized gaps in less room. Text scales through the --fluid-* sizes; tap targets keep their rem minimums. */
-@media screen and (min-width: 64rem) {
-  :root {
-    --space-xs: clamp(0.5rem, 0.5208vw, 0.625rem);
-    --space-sm: clamp(1rem, 1.0417vw, 1.25rem);
-    --space-md: clamp(1.25rem, 1.5625vw, 1.875rem);
-    --space-lg: clamp(2.5rem, 3.125vw, 3.75rem);
-    --space-xl: clamp(3.75rem, 5.2083vw, 6.25rem);
-  }
-}
 body {
   margin: 0;
   background: var(--page-background, var(--color-background));
