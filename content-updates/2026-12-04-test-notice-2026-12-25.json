@@ -1,0 +1,18 @@
+{
+  "request": "Preview the test notice for December 25, 2026 only.",
+  "sanityDocuments": [
+    {
+      "id": "notice-test-2026-12-25",
+      "revision": "WuI1yGFGn3T5EhdBYZ68ts",
+      "fields": [
+        "slug",
+        "message",
+        "startsOn",
+        "endsOn",
+        "staysOpen"
+      ],
+      "before": null
+    }
+  ],
+  "requestedInChat": "2026-12-04"
+}
