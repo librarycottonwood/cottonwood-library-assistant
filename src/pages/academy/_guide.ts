@@ -1,5 +1,5 @@
 // Shared content for the academy and printable handbook.
-export const reviewed = "December 1, 2026";
+export const reviewed = "December 4, 2026";
 export const academyUrl = "https://www.cottonwoodcommunitylibrary.com/academy/";
 export interface Part {
   id?: string;
@@ -68,7 +68,7 @@ export const services = [
     "id": "codex",
     "group": "technical",
     "name": "Codex",
-    "purpose": "Changes the website’s design and how its features work.",
+    "purpose": "Changes the website’s design and how its features work. ChatGPT sends this work to Codex for you, so you never need to open it.",
     "href": "https://chatgpt.com/codex/cloud",
     "label": "Open Codex"
   },
@@ -233,14 +233,30 @@ export const lessons: Lesson[] = [
         "id": "open-in-chatgpt",
         "title": "Open in ChatGPT buttons",
         "text": [
-          "The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details."
+          "The Open in ChatGPT buttons in this academy open a new browser tab with the example message ready for you. Read it, change any details, then send it. Replace words in square brackets, such as [date], with your own details.",
+          "Sign in to the library’s ChatGPT account first. If you are signed out, or signed in to your own account, ChatGPT still opens, but the Cottonwood Library tools are missing, so website updates, social posts and reports will not work."
         ]
       },
       {
         "id": "chatgpt-or-codex",
         "title": "ChatGPT or Codex?",
         "text": [
-          "The ChatGPT name at the top left opens a choice between ChatGPT and Codex. Codex is for building and changing software. The library’s everyday tasks stay in ChatGPT."
+          "The ChatGPT name at the top left opens a choice between ChatGPT and Codex. Always start in ChatGPT. You never need to open Codex.",
+          "Codex is the part of ChatGPT that changes the website’s code: its layout, design and how its features work. When a request needs that, ChatGPT sends the work to Codex and brings you the preview."
+        ],
+        "items": [
+          {
+            "label": "ChatGPT does it in the chat",
+            "text": "Add an event, post a closure notice, put up the newsletter, write a Facebook post or check donation totals."
+          },
+          {
+            "label": "ChatGPT sends it to Codex",
+            "text": "Move a section on the home page, add a new page or change how a button works. You still ask in ChatGPT, check the preview and say “Yes, save it.”"
+          },
+          {
+            "label": "Codex works on its own",
+            "text": "Automatic repairs use Codex when a website check finds a problem. The weekly report tells you what it fixed."
+          }
         ]
       },
       {
@@ -452,6 +468,31 @@ export const lessons: Lesson[] = [
           "Open the page you want help with.",
           "Click its address at the top of your browser. Copy the whole address.",
           "Return to ChatGPT, paste the address into your message and say what you want changed."
+        ]
+      },
+      {
+        "id": "upload-limits",
+        "title": "How much can I attach?",
+        "text": [
+          "The library’s ChatGPT Plus plan accepts photos, PDFs, Word documents, spreadsheets and slides. Everyday library files are well within its limits."
+        ],
+        "items": [
+          {
+            "label": "Photos",
+            "text": "Up to 20 MB each. A phone photo is usually 2 to 5 MB."
+          },
+          {
+            "label": "Documents and PDFs",
+            "text": "Up to 512 MB each. Spreadsheets up to about 50 MB."
+          },
+          {
+            "label": "How many",
+            "text": "Up to 80 files every 3 hours. Everyone shares the library’s account, so this count is shared too. ChatGPT may lower it at busy times."
+          },
+          {
+            "label": "If an upload is refused",
+            "text": "Check that you are signed in to the library’s account. If ChatGPT gives a time to try again, wait until then, or send fewer photos at once."
+          }
         ]
       }
     ]
@@ -1182,7 +1223,7 @@ export const lessons: Lesson[] = [
           "Sanity stores the events, hours, news, photos and newsletter files.",
           "GitHub keeps the website files and checks proposed changes. It prepares the preview.",
           "Cloudflare serves the finished website to visitors after the change is approved.",
-          "Codex helps change the website’s design and how its features work."
+          "Codex changes the website’s design and how its features work. ChatGPT sends that work to Codex for you."
         ]
       },
       {
