@@ -38,6 +38,7 @@ export const GET: APIRoute = async () => {
     `- [About](${page('/about/')}): the library's history and who keeps it open`,
     `- [Donate and help](${page('/donate/')}): donations, volunteering, book donations and the book sale`,
     `- [Newsletter](${page('/newsletter/')}): the current newsletter issue and sign-up`,
+    `- [Holiday quiz](${page('/holiday-quiz/')}): six questions and a Christmas book match`,
     '',
     '## Regular programs',
     '',

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HolidayQuiz from '../../components/site/HolidayQuiz.astro';
+
+const title = 'What’s Your Holiday Survival Style?';
+const image = {
+  key: 'christmasMailerBooks',
+  alt: 'Two books nestled in holly and evergreen sprigs',
+};
+---
+<BaseLayout
+  title={`${title} | Cottonwood Community Library`}
+  description="Play Cottonwood Community Library’s six-question Christmas mailer quiz to find your holiday style and a book to match."
+  image={image}
+>
+  <HolidayQuiz title={title} image={image} />
+</BaseLayout>
