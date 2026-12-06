@@ -50,7 +50,7 @@ const { links, viewport = 'site' } = Astro.props;
     toggle.addEventListener('click', () => setOpen(!isOpen));
     menu.addEventListener('click', event => { if (event.target instanceof Element && event.target.closest('a')) setOpen(false, true); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen) { setOpen(false); toggle.focus(); } });
-    window.matchMedia(menu.dataset.viewport === 'reading' ? '(min-width: 48rem)' : '(min-width: 90rem)').addEventListener('change', () => setOpen(false, true));
+    window.matchMedia(menu.dataset.viewport === 'reading' ? '(min-width: 48rem)' : '(min-width: 78rem)').addEventListener('change', () => setOpen(false, true));
     // The header can still move after opening (a scroll still gliding to a stop, a rotated phone), so follow it.
     for (const event of ['resize', 'scroll']) window.addEventListener(event, () => { if (isOpen) place(); }, { passive: true });
     // Coming back with the Back button can restore the page with the menu still open.
@@ -79,5 +79,5 @@ const { links, viewport = 'site' } = Astro.props;
   .mobile-nav a { transition: text-decoration-color var(--motion-quick) var(--ease-out); }
 
 @media (min-width: 48rem) { .mobile-nav[data-viewport='reading'] { display: none; } }
-@media (min-width: 90rem) { .mobile-nav { display: none; } }
+@media (min-width: 78rem) { .mobile-nav { display: none; } }
 </style>

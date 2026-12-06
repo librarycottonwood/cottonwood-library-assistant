@@ -30,7 +30,7 @@ const { left, right } = sets[art];
   /* The parent band sets position: relative. Each set names its content width so the art fills only the open margin. */
   .edge { display: none; }
   @media (min-width: 88rem) {
-    .edge { --edge-content: 60rem; --edge-room: calc((100vw - var(--edge-content)) / 2); display: block; position: absolute; pointer-events: none; }
+    .edge { --edge-content: 60rem; --edge-room: calc((min(100vw, 120rem) - var(--edge-content)) / 2); display: block; position: absolute; pointer-events: none; }
     .edge :global(img) { display: block; inline-size: 100%; block-size: auto; }
     .edge-start { left: 0; bottom: var(--space-md); inline-size: min(22rem, calc(var(--edge-room) - 1rem)); }
     .edge-end { right: 0; top: 0; inline-size: min(15rem, calc(var(--edge-room) - 2rem)); }
