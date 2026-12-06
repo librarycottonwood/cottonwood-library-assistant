@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-19 America/Los_Angeles",
+  "asOf": "2026-12-06 America/Los_Angeles",
   "note": "Current setup in one place. Account owners, sign-ins and recovery live in the private 'Library accounts (private).md' in the library ChatGPT Maintenance project (Sources), never in this public repository. Check every entry against the actual connection before promising access.",
   "liveWebsite": {
     "url": "https://www.cottonwoodcommunitylibrary.com/",
@@ -21,8 +21,10 @@
   "chatgpt": {
     "plugin": "Cottonwood Library. The source version is in plugins/cottonwood-library/plugin.json. Changing plugins/ does not update the installed plugin; upload the new version in the library ChatGPT account, then check the installed version there.",
     "codexEnvironment": "cottonwood-library-editor (the only Codex environment). Setup: scripts/cloud-setup.sh and assistant/START.md.",
-    "weeklyReview": "Weekly Maintenance Check, Monday around 14:00 Pacific, posting into the Maintenance project (assistant/tasks/README.md). Confirm it is enabled before promising a run.",
-    "connections": "Official Sanity, Givebutter (read-only) and GitHub connections, plus the Library Analytics report connector (connector/README.md). Keep the connector on Allow read-only tools."
+    "weeklyReview": "Weekly Maintenance Check, Mondays 2 PM Pacific, posting into the Maintenance project (assistant/tasks/README.md). Active; last run Nov 30 was clean. Confirm it is enabled before promising a run.",
+    "connections": "Official Sanity, Givebutter (read-only), GitHub and Buffer connections, plus the Library Analytics report connector (connector/README.md). Buffer: a yes in chat posts or schedules to every connected channel (Facebook now; Instagram not connected yet). Keep the report connector on Allow read-only tools.",
+    "account": "One shared library ChatGPT Plus account (personal plan, not Business). Uploads: 20 MB per image, 512 MB per document, 80 files every 3 hours shared by everyone on the account.",
+    "monthlyReport": "Monthly board report, the 1st at 9 AM Pacific, scheduled from its Page's own Work chat. Active; verified with Run now on Dec 2."
   },
   "maintenance": {
     "dailyChecks": "check.yml, connections.yml, analytics.yml (assistant/MAINTENANCE.md)",
