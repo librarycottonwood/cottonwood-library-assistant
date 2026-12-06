@@ -31,6 +31,14 @@ body {
   line-height: var(--leading-relaxed);
   overflow-x: clip;
 }
+/* Ultrawide and 1440p screens: the page stops growing at the design's 1920px and sits centered, so photos and
+ * gaps don't stretch across the whole screen. Colored bars (opening hours, notices) still run edge to edge. */
+@media (min-width: 120.0625rem) {
+  body { max-width: 120rem; margin-inline: auto; }
+  .hours-strip, .library-notices { box-shadow: 0 0 0 100vmax var(--bar-color); clip-path: inset(0 -100vmax); }
+  .hours-strip { --bar-color: var(--color-primary); }
+  .library-notices { --bar-color: var(--color-accent); }
+}
 /* A reusable white surface for documentation and other reading-heavy layouts. */
 body[data-surface="white"] { --page-background: var(--color-surface); }
 
