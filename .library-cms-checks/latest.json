@@ -1,31 +1,31 @@
 {
-  "sourceSha": "2ad4bf6c612389f4aaf4674a0b0257c2f6264714",
-  "checkedAt": "2026-12-06T09:44:01.393307+00:00",
+  "sourceSha": "079e36f0c77b4954ccdfb5e51428b56b47c892f9",
+  "checkedAt": "2026-12-06T10:07:31.398651+00:00",
   "result": "success",
   "scope": "Separate CMS content/publisher check; skipped until library account setup. No private token or CMS document export.",
   "report": {
-    "sourceSha": "2ad4bf6c612389f4aaf4674a0b0257c2f6264714",
-    "checkedAt": "2026-12-06T09:43:50.394Z",
+    "sourceSha": "079e36f0c77b4954ccdfb5e51428b56b47c892f9",
+    "checkedAt": "2026-12-06T10:07:21.602Z",
     "result": "published_content_and_publisher_checked",
     "contentRead": true,
     "render": true,
     "publisher": true,
     "livePublishingVerified": false,
     "scope": "Read actual published content, build its frozen snapshot, check publisher status, and reconcile missed deliveries into pending previews. No content mutation, approval, deployment, or ChatGPT tool check; publication evidence remains per operation.",
-    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/47634369499"
+    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/47636434289"
   },
   "publisher": {
-    "sourceSha": "2ad4bf6c612389f4aaf4674a0b0257c2f6264714",
-    "checkedAt": "2026-12-06T09:43:50.332Z",
+    "sourceSha": "079e36f0c77b4954ccdfb5e51428b56b47c892f9",
+    "checkedAt": "2026-12-06T10:07:21.536Z",
     "result": "checked",
     "hostedVerified": true,
     "lastVerified": {
-      "operationId": "4bd1e7fa-6859-4063-a134-3e3fcd887733",
-      "sourceSha": "9a78092d17df1d939ab3db0d67b2aed3465f3086",
+      "operationId": "bdbfbd6c-08d6-43f5-a5cd-dbca0ca7688d",
+      "sourceSha": "82a077363b56c6778825beac64afa7d51f2cee63",
       "contentDigest": "9bc7bca1489bfef6299e05515c6e009192ebd80fd867bb820ac51f4e814b3fbc",
-      "releaseDigest": "771cad83a42ab2e47ecb7c61d015ef7eba4eda5bbf6b54095f2ecb5cf0ae4d6a",
+      "releaseDigest": "2dc7e1a5fb2c211349c8891c9027a97f05e3b523d95a1c4fceb1b652be62c3d3",
       "websiteUrl": "https://cottonwood-library.pages.dev",
-      "verifiedAt": "2026-12-04T02:49:44.160Z"
+      "verifiedAt": "2026-12-06T09:45:38.392Z"
     },
     "reconciliation": {
       "status": "preview_queued",
@@ -33,11 +33,19 @@
     },
     "operations": [
       {
-        "id": "30e1b716-98e2-45ac-b4f9-1a5ea4616826",
+        "id": "1c237cce-37e6-41ab-89b6-ce6ad8e9700d",
         "status": "preview_queued",
-        "sourceSha": "2ad4bf6c612389f4aaf4674a0b0257c2f6264714",
+        "sourceSha": "079e36f0c77b4954ccdfb5e51428b56b47c892f9",
         "contentDigest": null,
         "releaseDigest": null,
+        "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/1c237cce-37e6-41ab-89b6-ce6ad8e9700d"
+      },
+      {
+        "id": "30e1b716-98e2-45ac-b4f9-1a5ea4616826",
+        "status": "review_required",
+        "sourceSha": "2ad4bf6c612389f4aaf4674a0b0257c2f6264714",
+        "contentDigest": "9bc7bca1489bfef6299e05515c6e009192ebd80fd867bb820ac51f4e814b3fbc",
+        "releaseDigest": "fb281c1702e0ea2046a95d4852c7063f749d7cb9071843142a9b1b898f610aae",
         "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/30e1b716-98e2-45ac-b4f9-1a5ea4616826"
       },
       {
@@ -183,14 +191,6 @@
         "contentDigest": "60d0cab20394e5597fee96a781ce64649dab1cf38d1d80574845504bb8900f51",
         "releaseDigest": "a1cbd98007402e52b6e2f177a9809bd6146e202540fc8a25e0a2f09c66d4876c",
         "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/16cc4275-f7b2-4f8c-bb87-c0e5fd25b813"
-      },
-      {
-        "id": "1aa41229-9a2c-474a-b5c1-6cfc29d76abe",
-        "status": "build_failed",
-        "sourceSha": "81dc5ddeab38c9b7608c1b5db21b3161aa078786",
-        "contentDigest": null,
-        "releaseDigest": null,
-        "reviewUrl": "https://cottonwood-library-cms-publisher.librarycottonwood.workers.dev/review/1aa41229-9a2c-474a-b5c1-6cfc29d76abe"
       }
     ],
     "scope": "Published revision reconciliation and private publisher status; hosted marker/reachability checked when a verified release exists. This is not a ChatGPT connection test, new approval, full hosted asset audit or production launch."
