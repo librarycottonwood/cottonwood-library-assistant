@@ -161,7 +161,7 @@ const framed = first && bleed && media === 'end';
     /* The design's 1314 × 652 photo runs past the page edge, so it is cropped there, not shrunk.
        Keep it as tall as the design (652px at 1920 wide) and never shorter than its own shape. */
     .bleed .split-media { container-type: inline-size; }
-    .bleed .split-media :global(.split-image) { height: max(calc(100cqi * 652 / 1314), calc(100vw * 652 / 1920)); }
+    .bleed .split-media :global(.split-image) { height: max(calc(100cqi * 652 / 1314), calc(min(100vw, 120rem) * 652 / 1920)); }
     .bleed.media-end .split-media :global(.split-image) { object-position: left center; }
     .bleed.media-start .split-media :global(.split-image) { object-position: right center; }
   }
@@ -180,4 +180,10 @@ const framed = first && bleed && media === 'end';
   /* The frame owns the accent as well as the clipping, so the settling image cannot crop its offset edge. */
   .crayon .split-frame { box-shadow: var(--shadow-photo-reverse); }
   .first.crayon.bleed .split-media .split-frame :global(.split-image) { box-shadow: none; }
+  /* Wider than 1920px the page stops growing (base.css), so the bleed photo ends inside the screen: give it its own
+   * right corners and border instead of a cut edge. */
+  @media (min-width: 120.0625rem) {
+    .split:not(.inset) .split-media :global(.split-image), .split-frame { border: var(--border-thin) solid var(--border-image); border-radius: var(--radius-image); }
+    .first.bleed .split-media .split-frame :global(.split-image) { border: 0; border-radius: 0; }
+  }
 </style>
