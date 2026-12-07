@@ -1,0 +1,20 @@
+{
+  "request": "Add the year-end birdhouse and jam fundraiser to Events & News.",
+  "sanityDocuments": [
+    {
+      "id": "c3f904e5-623a-4a82-8ab4-db861089d341",
+      "revision": "j93cTnP2wMks9CEGEnT2QY",
+      "fields": [
+        "title",
+        "slug",
+        "category",
+        "publishedAt",
+        "summary",
+        "body",
+        "image"
+      ],
+      "before": null
+    }
+  ],
+  "requestedInChat": "2026-12-07"
+}
