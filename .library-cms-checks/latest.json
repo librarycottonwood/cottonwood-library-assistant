@@ -1,22 +1,22 @@
 {
   "sourceSha": "d330e4ede3c6e25a19994a67bc4115d4a7adee7e",
-  "checkedAt": "2026-12-08T05:27:30.025214+00:00",
+  "checkedAt": "2026-12-09T02:09:50.022293+00:00",
   "result": "success",
   "scope": "Separate CMS content/publisher check; skipped until library account setup. No private token or CMS document export.",
   "report": {
     "sourceSha": "d330e4ede3c6e25a19994a67bc4115d4a7adee7e",
-    "checkedAt": "2026-12-08T05:27:18.204Z",
+    "checkedAt": "2026-12-09T02:09:38.763Z",
     "result": "published_content_and_publisher_checked",
     "contentRead": true,
     "render": true,
     "publisher": true,
     "livePublishingVerified": false,
     "scope": "Read actual published content, build its frozen snapshot, check publisher status, and reconcile missed deliveries into pending previews. No content mutation, approval, deployment, or ChatGPT tool check; publication evidence remains per operation.",
-    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/47993990218"
+    "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/48210279632"
   },
   "publisher": {
     "sourceSha": "d330e4ede3c6e25a19994a67bc4115d4a7adee7e",
-    "checkedAt": "2026-12-08T05:27:18.111Z",
+    "checkedAt": "2026-12-09T02:09:38.706Z",
     "result": "checked",
     "hostedVerified": true,
     "lastVerified": {
