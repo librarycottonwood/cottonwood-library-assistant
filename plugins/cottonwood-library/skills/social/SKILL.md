@@ -28,7 +28,7 @@ Ask one at a time; skip what they already said (often you're coming straight fro
 
 1. "What are we sharing?" — or use the thing just saved.
 2. "Which places — Facebook, Instagram, or both?"
-3. "Any photo?" — Instagram needs one. The Buffer connector has no upload tool: it attaches a picture only from a public web address. Use the photo from the website post if there is one. If they attach a photo in chat instead, upload it first with the Sanity upload tool for chat files (`dataset_assets_upload_from_web_chatgpt`, asset type `image`) and give Buffer the asset's `https://cdn.sanity.io/images/...` address. This only stores the picture; it doesn't put anything on the website.
+3. "Any photo?" — Instagram needs one. The Buffer connector has no upload tool: it attaches a picture only from a public web address. Use the photo from the website post if there is one. If they attach photos or a video in chat instead, upload each one first with the Sanity upload tool for chat files (`dataset_assets_upload_from_web_chatgpt`; asset type `image` for a photo, `file` for a video) and give Buffer the asset's `https://cdn.sanity.io/...` address. Several photos go in one post as several assets. This only stores the picture; it doesn't put anything on the website.
 4. Post now unless they named a day and time. Don't ask.
 
 Write each version yourself:
