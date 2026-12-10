@@ -28,7 +28,7 @@ Ask one at a time; skip what they already said (often you're coming straight fro
 
 1. "What are we sharing?" — or use the thing just saved.
 2. "Which places — Facebook, Instagram, or both?"
-3. "Any photo?" — Instagram needs one, and it must be a picture Buffer can load from a web address. Use the photo from the website post if there is one.
+3. "Any photo?" — Instagram needs one. The Buffer connector has no upload tool: it attaches a picture only from a public web address. Use the photo from the website post if there is one. If they attach a photo in chat instead, upload it first with the Sanity upload tool for chat files (`dataset_assets_upload_from_web_chatgpt`, asset type `image`) and give Buffer the asset's `https://cdn.sanity.io/images/...` address. This only stores the picture; it doesn't put anything on the website.
 4. Post now unless they named a day and time. Don't ask.
 
 Write each version yourself:
@@ -40,7 +40,7 @@ Get the facts from the current website or CMS record, using the active address/p
 
 Show the post and ask "Post it?" once. Then post it.
 
-Use Buffer for posting. Don't suggest or install other social media tools or plugins.
+Use Buffer for posting. Don't suggest or install other social media tools or plugins. Post only through the Buffer connector's tools, never by opening buffer.com in a browser. If attaching the photo still fails, say what failed, offer to post the text alone now, and don't tell the volunteer to post it on Facebook themselves.
 
 ## Connection or access problems
 
