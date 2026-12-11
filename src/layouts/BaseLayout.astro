@@ -23,6 +23,7 @@ import { givebutterScriptSrc, sitewideGivebutterAccount } from '../content/donat
 import CampaignExpiry from '../components/CampaignExpiry.astro';
 import SeoMeta from '../components/SeoMeta.astro';
 import type { LibraryImage } from '../content/types';
+import { primaryColor } from '../design-system/tokens';
 import '../styles/base.css';
 interface Props {
   /** Browser tab, search and share-card title, unique to this page: "<Page> | Cottonwood Community Library". */
@@ -57,7 +58,7 @@ const givebutterAccount = await sitewideGivebutterAccount();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <SeoMeta title={title} description={description} library={content.library} image={image} defaultImage={content.hero.image} type={type} schema={schema} noindex={noindex} />
-    <meta name="theme-color" content="#4956a7" />
+    <meta name="theme-color" content={primaryColor} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

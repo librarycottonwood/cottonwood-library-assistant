@@ -47,19 +47,21 @@ export const breakpoints = { tablet: '48rem', split: '64rem', desktop: '90rem', 
 type TokenInit = Omit<Token, 'name'> & { name: string };
 const token = ({ name, ...rest }: TokenInit): Token => ({ name: `--${name}`, ...rest });
 
+export const primaryColor = '#983d3b';
+
 export const tokenGroups: TokenGroup[] = [
   {
     slug: 'colors', title: 'Colors', property: 'color',
     note: 'Use the role names below. Do not add new colors or shades.',
     tokens: [
-      token({ name: 'color-primary', label: 'Indigo', value: '#4956a7', useFor: 'Primary actions (Donate), the opening-hours strip and active accents.', avoid: 'Body text or large backgrounds behind long text.', example: 'background: var(--color-primary);' }),
-      token({ name: 'color-primary-ink', label: 'Deep indigo', value: '#1b2040', useFor: 'Outlined buttons, their labels and borders, badge labels and contact details.', avoid: 'Page background or headings (use --color-text).', example: 'border-color: var(--color-primary-ink);' }),
-      token({ name: 'color-primary-soft', label: 'Pale indigo', value: '#e3e7ff', useFor: 'Panels beside a photo: opening hours, a program or event summary (Split panel).', avoid: 'Buttons, text, or the page background (use --color-background).', example: 'background: var(--color-primary-soft);' }),
+      token({ name: 'color-primary', label: 'Brick red', value: primaryColor, useFor: 'Primary actions (Donate), the opening-hours strip and active accents.', avoid: 'Body text or large backgrounds behind long text.', example: 'background: var(--color-primary);' }),
+      token({ name: 'color-primary-ink', label: 'Deep red', value: '#431f24', useFor: 'Outlined buttons, their labels and borders, badge labels and contact details.', avoid: 'Page background or headings (use --color-text).', example: 'border-color: var(--color-primary-ink);' }),
+      token({ name: 'color-primary-soft', label: 'Pale rose', value: '#f7e0dc', useFor: 'Panels beside a photo: opening hours, a program or event summary (Split panel).', avoid: 'Buttons, text, or the page background (use --color-background).', example: 'background: var(--color-primary-soft);' }),
       token({ name: 'color-accent', label: 'Pale green', value: '#beedae', useFor: 'Supporting actions (directions, donations) and the notices bar.', avoid: 'Text color; it fails contrast on paper.', example: '<Button variant="accent">' }),
       token({ name: 'color-accent-ink', label: 'Leaf green', value: '#3b5c30', useFor: 'Text and icons on pale-green backgrounds.', avoid: 'Text on paper or white (use --color-text).', example: 'color: var(--color-accent-ink);' }),
-      token({ name: 'color-background', label: 'Paper', value: '#f7f8ff', useFor: 'The page background.', avoid: 'Cards that must stand out from the page (use --color-surface).', example: 'background: var(--color-background);' }),
+      token({ name: 'color-background', label: 'Paper', value: '#fff8f5', useFor: 'The page background.', avoid: 'Cards that must stand out from the page (use --color-surface).', example: 'background: var(--color-background);' }),
       token({ name: 'color-surface-muted', label: 'Quiet surface', value: '#f6f5f3', useFor: 'Topic cards and quiet navigation highlights on white reading pages.', avoid: 'Text or primary actions.', example: '<LinkCard />' }),
-      token({ name: 'color-surface', label: 'White', value: '#ffffff', useFor: 'Raised surfaces, badges on photos, and text on indigo.', avoid: 'The page background.', example: 'background: var(--color-surface);' }),
+      token({ name: 'color-surface', label: 'White', value: '#ffffff', useFor: 'Raised surfaces, badges on photos, and text on the primary color.', avoid: 'The page background.', example: 'background: var(--color-surface);' }),
       token({ name: 'color-text', label: 'Black', value: '#000000', useFor: 'Headings and primary text.', avoid: 'Secondary or supporting copy (use --color-text-muted).', example: '<Text>' }),
       token({ name: 'color-text-muted', label: 'Graphite', value: '#525252', useFor: 'Supporting text, dates and secondary icons.', avoid: 'Headings, or text under 16px on colored backgrounds.', example: '<Text tone="muted">' }),
       token({ name: 'color-border', label: 'Soft gray', value: '#d9d9d9', useFor: 'Subtle outlines around badges and dividers.', avoid: 'Text or icons; it is too light to read.', example: 'border: var(--border-thin) solid var(--color-border);' }),
@@ -73,7 +75,7 @@ export const tokenGroups: TokenGroup[] = [
       token({ name: 'canvas-rose-glow', label: 'Rose canvas glow', value: '#fff0d9', useFor: 'Screenshot canvas backgrounds.', avoid: 'Text or interactive controls.', example: '<ScreenshotCanvas />' }),
       token({ name: 'canvas-rose-base', label: 'Rose canvas base', value: '#efd9df', useFor: 'Screenshot canvas backgrounds.', avoid: 'Text or interactive controls.', example: '<ScreenshotCanvas />' }),
       token({ name: 'canvas-rose-edge', label: 'Rose canvas edge', value: '#ead3d8', useFor: 'Screenshot canvas backgrounds.', avoid: 'Text or interactive controls.', example: '<ScreenshotCanvas />' }),
-      token({ name: 'color-icon-muted', label: 'Silver', value: '#c1c1c1', useFor: 'Muted icons on the indigo strip.', avoid: 'Anything on a light background.', example: 'color: var(--color-icon-muted);' }),
+      token({ name: 'color-icon-muted', label: 'Silver', value: '#c1c1c1', useFor: 'Muted icons on the opening-hours strip.', avoid: 'Anything on a light background.', example: 'color: var(--color-icon-muted);' }),
     ],
   },
   {
@@ -164,7 +166,7 @@ export const tokenGroups: TokenGroup[] = [
     slug: 'photo-edges', title: 'Photo edges', property: 'box-shadow',
     note: 'A small color inset shared by photo frames. Keep logos, printed pages and contained artwork plain. Reverse the offset on photos that bleed off the right page edge.',
     tokens: [
-      token({ name: 'shadow-photo', label: 'Pale indigo inset', value: '.25rem .375rem 0 var(--color-primary-soft)', useFor: 'Split photos, photo cards and gallery frames.', avoid: 'Logos, printed pages, text and controls.', example: 'box-shadow: var(--shadow-photo);' }),
+      token({ name: 'shadow-photo', label: 'Pale rose inset', value: '.25rem .375rem 0 var(--color-primary-soft)', useFor: 'Split photos, photo cards and gallery frames.', avoid: 'Logos, printed pages, text and controls.', example: 'box-shadow: var(--shadow-photo);' }),
       token({ name: 'shadow-photo-reverse', label: 'Pale green inset', value: '-.25rem .375rem 0 var(--color-accent)', useFor: 'Right-bleeding photos including the hero, and alternating photo cards.', avoid: 'Logos, printed pages, text and controls.', example: 'box-shadow: var(--shadow-photo-reverse);' }),
     ],
   },

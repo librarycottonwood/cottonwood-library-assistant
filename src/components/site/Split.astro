@@ -1,7 +1,7 @@
 ---
 /**
  * @component Split
- * A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale-indigo panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services).
+ * A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale rose panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services).
  * @use The opening hero, a featured event, a call to give or volunteer, opening hours beside a photo (panel), one service described beside its photo (inset). At most one in a row, alternating media="end"/"start".
  * @avoid Several similar items (use Grid + Card), or photos that must not be cropped: every photo fills its frame, posters too (use Gallery to show a whole picture).
  * @example
@@ -22,7 +22,7 @@ interface Props {
   mobileAlign?: 'start' | 'center';
   /** Photo aspect ratio. With `panel` the photo also grows to the panel's height. */
   ratio?: '1314 / 652' | '16 / 9' | '5 / 4';
-  /** Text on a pale-indigo panel (--color-primary-soft) that runs off the page edge opposite the photo. */
+  /** Text on a pale rose panel (--color-primary-soft) that runs off the page edge opposite the photo. */
   panel?: boolean;
   /** Keep photo and text inside the content width (1520px); the photo is rounded on every corner. */
   inset?: boolean;
@@ -109,7 +109,7 @@ const framed = first && bleed && media === 'end';
     font-size: var(--fluid-label); font-weight: var(--weight-bold); line-height: var(--leading-tight);
   }
 
-  /* Panel: the text column on pale indigo. On phones it is a rounded box inside the page inset. */
+  /* Panel: the text column on pale rose. On phones it is a rounded box inside the page inset. */
   .panel .split-copy {
     margin-inline: var(--page-inset); padding: var(--space-md);
     border-radius: var(--radius-image); background: var(--color-primary-soft);

@@ -1,6 +1,6 @@
 @page { size: auto; margin: 15mm; }
 @media print {
-  html { background: white; color: #1b2040; font-size: 12pt; line-height: 1.42; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html { background: white; color: var(--color-primary-ink); font-size: 12pt; line-height: 1.42; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .site-header, .mobile-nav, .academy-sidebar, .lesson-topics, .screen-only, .skip-link, .prompt-actions, [data-copy-prompt], [data-print], .copy-status, .lesson-pagination { display: none !important; }
   .academy-shell { display: block; padding: 0; max-width: none; }
   main { padding: 0; margin: 0; max-width: none; }

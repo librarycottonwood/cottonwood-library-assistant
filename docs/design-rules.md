@@ -50,7 +50,7 @@ Decoration follows the section's purpose, not how empty it looks. Plain headings
 | Section role | Treatment | Current examples |
 | --- | --- | --- |
 | Main page topic or major invitation | A matching crayon scene. On phones, center the artwork above the heading; illustrated invitations also center their copy and actions. | Reading for Events & News, computers for Services, community for the homepage support invitation, volunteers for Volunteer at the library. |
-| A personal promise, invitation or sign-off | One short indigo Caveat phrase, at most once per page. Use it in the personal invitation, not practical subsection labels. | Home: “library.”; Support Us: “Volunteer”; About: “Thank you for your support!” |
+| A personal promise, invitation or sign-off | One short Caveat phrase in the primary color, at most once per page. Use it in the personal invitation, not practical subsection labels. | Home: “library.”; Support Us: “Volunteer”; About: “Thank you for your support!” |
 | Library history or community gratitude | A centered botanical immediately above a regular Bree Serif heading. | About: branch above “A place of our own”; Support Us: flower above “Thank you to our supporters”. |
 | Browsing, instructions or facts | Regular Bree Serif headings and Mona Sans copy. No added handwriting or botanical. | Upcoming and Regular Events, Latest News, individual services, FAQs, Other ways to help, dates, prices and forms. |
 
@@ -64,6 +64,6 @@ Decoration follows the section's purpose, not how empty it looks. Plain headings
 
 ## Mobile hours and hero contacts
 
-- Keep the hours strip indigo at every width. Phones use centered rows with short day labels beside the complete times. The canonical CMS summary remains accessible, and enlarged text can wrap.
+- Keep the hours strip in the primary color at every width. Phones use centered rows with short day labels beside the complete times. The canonical CMS summary remains accessible, and enlarged text can wrap.
 - `HeroContacts` provides two plain icon-and-value rows after the hero actions on phones and tablets, with the complete address and phone, compact 14px type and at least 44px touch targets. No cards or redundant action labels.
 - Wider screens retain the inline contact overlay. Keep these factual details in Mona Sans, separate from decorative handwriting and leaves.

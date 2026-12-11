@@ -27,14 +27,14 @@ Use the role names below. Do not add new colors or shades.
 
 | Token | Value | Use for | Don't use for | Example |
 | --- | --- | --- | --- | --- |
-| `--color-primary` | `#4956a7` | Primary actions (Donate), the opening-hours strip and active accents. | Body text or large backgrounds behind long text. | `background: var(--color-primary);` |
-| `--color-primary-ink` | `#1b2040` | Outlined buttons, their labels and borders, badge labels and contact details. | Page background or headings (use --color-text). | `border-color: var(--color-primary-ink);` |
-| `--color-primary-soft` | `#e3e7ff` | Panels beside a photo: opening hours, a program or event summary (Split panel). | Buttons, text, or the page background (use --color-background). | `background: var(--color-primary-soft);` |
+| `--color-primary` | `#983d3b` | Primary actions (Donate), the opening-hours strip and active accents. | Body text or large backgrounds behind long text. | `background: var(--color-primary);` |
+| `--color-primary-ink` | `#431f24` | Outlined buttons, their labels and borders, badge labels and contact details. | Page background or headings (use --color-text). | `border-color: var(--color-primary-ink);` |
+| `--color-primary-soft` | `#f7e0dc` | Panels beside a photo: opening hours, a program or event summary (Split panel). | Buttons, text, or the page background (use --color-background). | `background: var(--color-primary-soft);` |
 | `--color-accent` | `#beedae` | Supporting actions (directions, donations) and the notices bar. | Text color; it fails contrast on paper. | `<Button variant="accent">` |
 | `--color-accent-ink` | `#3b5c30` | Text and icons on pale-green backgrounds. | Text on paper or white (use --color-text). | `color: var(--color-accent-ink);` |
-| `--color-background` | `#f7f8ff` | The page background. | Cards that must stand out from the page (use --color-surface). | `background: var(--color-background);` |
+| `--color-background` | `#fff8f5` | The page background. | Cards that must stand out from the page (use --color-surface). | `background: var(--color-background);` |
 | `--color-surface-muted` | `#f6f5f3` | Topic cards and quiet navigation highlights on white reading pages. | Text or primary actions. | `<LinkCard />` |
-| `--color-surface` | `#ffffff` | Raised surfaces, badges on photos, and text on indigo. | The page background. | `background: var(--color-surface);` |
+| `--color-surface` | `#ffffff` | Raised surfaces, badges on photos, and text on the primary color. | The page background. | `background: var(--color-surface);` |
 | `--color-text` | `#000000` | Headings and primary text. | Secondary or supporting copy (use --color-text-muted). | `<Text>` |
 | `--color-text-muted` | `#525252` | Supporting text, dates and secondary icons. | Headings, or text under 16px on colored backgrounds. | `<Text tone="muted">` |
 | `--color-border` | `#d9d9d9` | Subtle outlines around badges and dividers. | Text or icons; it is too light to read. | `border: var(--border-thin) solid var(--color-border);` |
@@ -48,7 +48,7 @@ Use the role names below. Do not add new colors or shades.
 | `--canvas-rose-glow` | `#fff0d9` | Screenshot canvas backgrounds. | Text or interactive controls. | `<ScreenshotCanvas />` |
 | `--canvas-rose-base` | `#efd9df` | Screenshot canvas backgrounds. | Text or interactive controls. | `<ScreenshotCanvas />` |
 | `--canvas-rose-edge` | `#ead3d8` | Screenshot canvas backgrounds. | Text or interactive controls. | `<ScreenshotCanvas />` |
-| `--color-icon-muted` | `#c1c1c1` | Muted icons on the indigo strip. | Anything on a light background. | `color: var(--color-icon-muted);` |
+| `--color-icon-muted` | `#c1c1c1` | Muted icons on the opening-hours strip. | Anything on a light background. | `color: var(--color-icon-muted);` |
 
 ### Fonts
 
@@ -178,7 +178,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [FundraiserForm](#fundraiserform) | The active fundraiser's Givebutter Form widget: live goal bar and the donation form, right on the page (at #give). Without JavaScript, or until Givebutter's script loads, a link to the fundraiser's Givebutter page shows instead. |
 | [Gallery](#gallery) | A grid of rounded photos with their captions (if any): the About gallery, the founders' pair, photos from an event. |
 | [Grid](#grid) | Equal-width columns that collapse to one column on phones. |
-| [Handwritten](#handwritten) | A short, indigo Caveat accent that remains real, selectable text and enters with its surrounding copy. |
+| [Handwritten](#handwritten) | A short Caveat accent in the primary color that remains real, selectable text and enters with its surrounding copy. |
 | [HeaderMenu](#headermenu) | Shared responsive navigation, scroll offsets and animated menu behavior for site and reading headers. |
 | [Heading](#heading) | Page and section headings in Bree Serif, plus bold card-style titles. |
 | [HeroContacts](#herocontacts) | Directions and phone links, shown as two plain rows after the hero actions on phones and tablets. |
@@ -196,7 +196,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [PhotoScatter](#photoscatter) | Centered copy among six tilted, overlapping photos of different sizes, placed unevenly: a wide cluster on one side and a looser, taller drift on the other on desktop, and only the start cluster, above the copy, on phones and tablets. |
 | [PostList](#postlist) | News posts as rows: photo on the left; date, title, summary and "Read more" on the right (Figma "Latest News"). Shows the newest few; "Load more news" reveals the rest (all show without JavaScript). |
 | [Prose](#prose) | Longer reading text: paragraphs, subheadings (h2/h3), lists and links, from Sanity rich text, plain paragraphs, or (for site policies kept in code, like Privacy) the slot. Large muted text as on the About and event pages. |
-| [QuickLinks](#quicklinks) | Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones. |
+| [QuickLinks](#quicklinks) | Three or four top tasks, each a large two-tone line icon (deep red outline, pale rose or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones. |
 | [ReadingContent](#readingcontent) | Long-form instructions with shared typography and spacing. |
 | [ReadingHeader](#readingheader) | A compact page title and introduction for guides. |
 | [ReadingPage](#readingpage) | A reading title, content and optional section index. |
@@ -207,7 +207,7 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [SectionIndex](#sectionindex) | Links that track the section currently being read. |
 | [SideNavigation](#sidenavigation) | Grouped navigation with one shared selected state. |
 | [Signature](#signature) | A sign-off: a muted thank-you line, then the small tree logo beside the two-line library name (Figma About Us "Thank you for your support!"). |
-| [Split](#split) | A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale-indigo panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services). |
+| [Split](#split) | A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale rose panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services). |
 | [Stack](#stack) | Puts children in a column (or a row) with one of the 5 gaps between them. |
 | [Surface](#surface) | Shared quiet surface for cards and examples, with consistent padding and corners. |
 | [Text](#text) | A paragraph (or inline text) in one of the body sizes and tones. |
@@ -319,7 +319,7 @@ interface Props {
 interface Props extends Omit<HTMLAttributes<'a'>, 'class' | 'style' | 'type'> {
   href?: string;
   size?: 'default' | 'small';
-  /** outline (default): quiet. accent: pale green, supporting. primary: indigo, one per view. */
+  /** outline (default): quiet. accent: pale green, supporting. primary: brick red, one per view. */
   variant?: 'outline' | 'accent' | 'primary';
   /** Icon before the label. */
   icon?: IconName;
@@ -522,7 +522,7 @@ interface Props {
 
 ### Handwritten
 
-`src/components/site/Handwritten.astro` — A short, indigo Caveat accent that remains real, selectable text and enters with its surrounding copy.
+`src/components/site/Handwritten.astro` — A short Caveat accent in the primary color that remains real, selectable text and enters with its surrounding copy.
 
 - **Use for:** One warm word in a selected heading, or a short thank-you sign-off. Prefer AccentHeading for complete CMS headings.
 - **Don't use for:** Navigation, buttons, forms, dates, prices, hours, paragraphs, and combining it with a leaf on the same heading.
@@ -849,7 +849,7 @@ interface Props {
 
 ### QuickLinks
 
-`src/components/site/QuickLinks.astro` — Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones.
+`src/components/site/QuickLinks.astro` — Three or four top tasks, each a large two-tone line icon (deep red outline, pale rose or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones.
 
 - **Use for:** Once on the homepage, below the catalog bar, for the most common reasons people visit: borrowing, hours, events, computers.
 - **Don't use for:** Long descriptions (use Card or LinkCard), more than four links, or tasks that do not have a page yet.
@@ -1033,7 +1033,7 @@ interface Props { handwritten?: boolean; }
 
 ### Split
 
-`src/components/site/Split.astro` — A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale-indigo panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services).
+`src/components/site/Split.astro` — A large photo beside a text column. The photo bleeds off one page edge at every width; on phones and tablets it sits above the text, a little taller (3:2) so it isn't a thin strip. Phone contact captions form two plain link rows after the hero actions; desktop retains the compact photo overlay. With `panel` the text sits on a pale rose panel that runs off the other edge (Visit Us hours). With `inset` both stay inside the content width and the photo is rounded on every corner (Explore Services).
 
 - **Use for:** The opening hero, a featured event, a call to give or volunteer, opening hours beside a photo (panel), one service described beside its photo (inset). At most one in a row, alternating media="end"/"start".
 - **Don't use for:** Several similar items (use Grid + Card), or photos that must not be cropped: every photo fills its frame, posters too (use Gallery to show a whole picture).
@@ -1047,7 +1047,7 @@ interface Props {
   mobileAlign?: 'start' | 'center';
   /** Photo aspect ratio. With `panel` the photo also grows to the panel's height. */
   ratio?: '1314 / 652' | '16 / 9' | '5 / 4';
-  /** Text on a pale-indigo panel (--color-primary-soft) that runs off the page edge opposite the photo. */
+  /** Text on a pale rose panel (--color-primary-soft) that runs off the page edge opposite the photo. */
   panel?: boolean;
   /** Keep photo and text inside the content width (1520px); the photo is rounded on every corner. */
   inset?: boolean;
