@@ -53,7 +53,7 @@ const notices = unexpiredNotices(Astro.props.notices);
     text-align: center;
   }
   .notice + .notice { border-top: var(--border-thin) solid rgba(59, 92, 48, 0.2); }
-  .notice p { max-width: 64rem; margin-inline: auto; text-wrap: balance; overflow-wrap: break-word; }
+  .notice p { max-width: 80rem; margin-inline: auto; text-wrap: balance; overflow-wrap: break-word; }
   .notice :global(.notice-icon) { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-inline-end: var(--space-xs); opacity: .85; }
   .notice a { font-weight: var(--weight-bold); text-decoration-line: underline; white-space: nowrap; }
   .notice :global(.notice-arrow) { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; }
