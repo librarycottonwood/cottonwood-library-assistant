@@ -1,12 +1,12 @@
 {
-  "sourceSha": "d330e4ede3c6e25a19994a67bc4115d4a7adee7e",
+  "sourceSha": "4c116db3cf6543b0232d37384a2683cc0163bd2f",
   "result": "success",
   "status": "ok",
   "recoveryReason": null,
   "keylessReconnectReady": false,
   "hostedSourceSha": "0cd44a987783d6cdd4c0889fc9ad0168fee36f6b",
   "humanAction": null,
-  "checkedAt": "2026-12-10T06:27:43.239173+00:00",
-  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/48487496430",
+  "checkedAt": "2026-12-11T08:15:03.117880+00:00",
+  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/48743100484",
   "scope": "Hosted connection, OAuth challenge, and live read-only library report access; no visitor figures stored."
 }
