@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T06:30:29.216Z",
+  "checkedAt": "2026-12-11T08:17:45.022Z",
   "status": "ok",
   "warnDays": 45,
   "checks": [
@@ -49,7 +49,7 @@
       "ok": true,
       "expiresOn": "2027-03-06T10:48:48.000Z",
       "fix": "Reconnect it: the library assistant opens an issue titled \"Reconnect automatic repairs\" (assistant/MAINTENANCE.md \u2192 \"Renew the repair sign-in\").",
-      "daysLeft": 86,
+      "daysLeft": 85,
       "status": "ok"
     },
     {
@@ -63,9 +63,9 @@
       "ok": true,
       "expiresOn": "2027-03-22T19:01:02Z",
       "fix": "Renewal is automatic at Squarespace; the board keeps a working card on that account.",
-      "daysLeft": 102,
+      "daysLeft": 101,
       "status": "ok"
     }
   ],
-  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/48487888807"
+  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/48743526815"
 }
