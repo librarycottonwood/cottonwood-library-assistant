@@ -1,0 +1,18 @@
+{
+  "request": "Add the holiday closure banner",
+  "sanityDocuments": [
+    {
+      "id": "holiday-closure-2026",
+      "revision": "zDgwdoZgAjw6ECKkZkjAJH",
+      "fields": [
+        "slug",
+        "message",
+        "startsOn",
+        "endsOn",
+        "closedDates"
+      ],
+      "before": null
+    }
+  ],
+  "requestedInChat": "2026-12-10"
+}
