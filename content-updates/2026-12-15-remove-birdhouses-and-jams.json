@@ -1,0 +1,69 @@
+{
+  "request": "Remove Year-End Fundraiser: Birdhouses and Jams from the library website.",
+  "sanityDocuments": [
+    {
+      "id": "c3f904e5-623a-4a82-8ab4-db861089d341",
+      "revision": "j93cTnP2wMks9CEGEnT2QY",
+      "fields": [
+        "_type",
+        "body",
+        "category",
+        "image",
+        "publishedAt",
+        "slug",
+        "summary",
+        "title"
+      ],
+      "before": {
+        "_type": "post",
+        "body": [
+          {
+            "_key": "paragraph1",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text1",
+                "_type": "span",
+                "marks": [],
+                "text": "Looking for a last-minute gift? Stop by Cottonwood Community Library for our little year-end fundraiser. We have birdhouses handcrafted and donated by a local craftsman, plus the delicious jams that used to sell out at Grit and Grace Country Living."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "paragraph2",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text2",
+                "_type": "span",
+                "marks": [],
+                "text": "Pick up a gift and support your library at the same time."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ],
+        "category": "Library news",
+        "image": {
+          "_type": "libraryImage",
+          "alt": "Handcrafted wooden birdhouses and jars of jam on a holiday display at the library.",
+          "asset": {
+            "_ref": "image-5b335d887fd49ffb09ab54bab400337d940d3dc4-640x398-jpg",
+            "_type": "reference"
+          }
+        },
+        "publishedAt": "2026-12-07T15:00:00-08:00",
+        "slug": {
+          "_type": "slug",
+          "current": "year-end-fundraiser-birdhouses-and-jams-2026"
+        },
+        "summary": "Pick up a handcrafted birdhouse or a jar of jam and support Cottonwood Community Library.",
+        "title": "Year-End Fundraiser: Birdhouses and Jams"
+      }
+    }
+  ],
+  "requestedInChat": "2026-12-15"
+}
