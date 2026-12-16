@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T13:06:43.273Z",
+  "checkedAt": "2026-12-16T07:49:51.224Z",
   "status": "ok",
   "warnDays": 45,
   "checks": [
@@ -63,9 +63,9 @@
       "ok": true,
       "expiresOn": "2027-03-22T19:01:02Z",
       "fix": "Renewal is automatic at Squarespace; the board keeps a working card on that account.",
-      "daysLeft": 97,
+      "daysLeft": 96,
       "status": "ok"
     }
   ],
-  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/49547023786"
+  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/49747302857"
 }
