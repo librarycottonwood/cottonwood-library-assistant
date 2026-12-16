@@ -1,0 +1,12 @@
+{
+  "sourceSha": "432be6f4a1671433891fa4abee4392ed4549b1ba",
+  "result": "success",
+  "status": "ok",
+  "recoveryReason": null,
+  "keylessReconnectReady": false,
+  "hostedSourceSha": "0cd44a987783d6cdd4c0889fc9ad0168fee36f6b",
+  "humanAction": null,
+  "checkedAt": "2026-12-16T07:48:10.255478+00:00",
+  "runUrl": "https://github.com/librarycottonwood/cottonwood-library-assistant/actions/runs/49747018266",
+  "scope": "Hosted connection, OAuth challenge, and live read-only library report access; no visitor figures stored."
+}
