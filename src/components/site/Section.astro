@@ -64,7 +64,7 @@ const { title, illustration, leaf, headingId, align = 'center', width = 'content
   /* Text and FAQ columns fill their width even when their lines are short. */
   .width-text { width: 100%; }
   .align-center { align-items: center; }
-  .align-center > :global(:is(h2, p)) { text-align: center; }
+  .align-center > :global(:is(h1, h2, p)) { text-align: center; }
   .align-start { align-items: flex-start; }
   .illustrated-heading { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); width: 100%; }
   .leaf-heading { gap: var(--space-xs); }

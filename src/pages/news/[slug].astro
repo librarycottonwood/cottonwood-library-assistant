@@ -22,6 +22,8 @@ export async function getStaticPaths() {
 }
 interface Props { post: LibraryPost; }
 const { post } = Astro.props;
+// The Christmas mailer leads with its two printed pages, then the same words as text for screen readers, enlarged
+// text and translation (its pictures alone can't be read aloud, searched or zoomed cleanly).
 const isChristmasMailer = post.id === 'cozy-books-christmas-cheer-and-a-chance-to-help';
 const { programs } = await contentRepository.getHome();
 const related = post.eventIds?.length ? upcomingEvents(await contentRepository.getEvents()).filter(event => event.documentId && post.eventIds!.includes(event.documentId)).map(event => ({ ...event, image: eventPhoto(event, programs) })) : [];
@@ -42,6 +44,9 @@ const date = postDate(post);
       columns={isChristmasMailer ? 1 : 3}
       images={isChristmasMailer ? post.gallery.map(image => ({ ...image, caption: undefined, fit: 'contain' })) : post.gallery}
     />
+  </Section>}
+  {isChristmasMailer && <Section width="text" align="start">
+    <Prose blocks={post.body} paragraphs={post.paragraphs} />
   </Section>}
   {related.length > 0 && <Section title="Related events" headingId="related-heading">
     <EventCards events={related} programs={programs} fill={false} />

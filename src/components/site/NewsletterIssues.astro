@@ -1,0 +1,24 @@
+---
+/**
+ * @component NewsletterIssues
+ * Newsletter issues as cover cards, three across: the cover opens the PDF; under it, Download PDF and the Word version (accessible) when the issue has one.
+ * @use The newsletter archive pages. Pass one page of issues from src/content/newsletter-issues.ts.
+ * @avoid Promoting just the current issue elsewhere (use NewsletterNote), or news posts (use PostList).
+ * @example
+ * <NewsletterIssues issues={pageItems(issues, 1)} />
+ */
+import Card from './Card.astro';
+import Grid from './Grid.astro';
+import IconLink from './IconLink.astro';
+import type { LibraryNewsletter } from '../../content/types';
+interface Props { issues: LibraryNewsletter[]; }
+const { issues } = Astro.props;
+---
+<Grid as="ul" columns={3} balance={false}>
+  {issues.map(issue => <Card as="li" shape="page" level={2} title={issue.issue} href={issue.fileUrl} image={issue.cover}>{issue.summary}
+    <Fragment slot="links">
+      <IconLink href={issue.fileUrl} icon="download" aria-label={`Download PDF: ${issue.issue} newsletter`}>Download PDF</IconLink>
+      {issue.accessibleFile && <IconLink href={issue.accessibleFile.url} icon="download" aria-label={`Word version (accessible): ${issue.issue} newsletter`}>Word version (accessible)</IconLink>}
+    </Fragment>
+  </Card>)}
+</Grid>

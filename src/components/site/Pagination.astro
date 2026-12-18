@@ -1,0 +1,51 @@
+---
+/**
+ * @component Pagination
+ * Previous and Next buttons with the page numbers between them, for a list split into pages. Phones show "Page 2 of 5" in place of the numbers. Renders nothing when the list fits on one page.
+ * @use Under a long list that is split into pages: news, newsletters, upcoming events. Work out the pages with src/content/pagination.mjs.
+ * @avoid Moving between lessons or articles (use PageNavigation), or a list short enough to show whole.
+ * @example
+ * <Pagination base="/news/" current={2} total={4} label="News pages" />
+ */
+import Button from './Button.astro';
+import { pageHref, pageNumbers } from '../../content/pagination.mjs';
+interface Props {
+  /** Address of the list's first page, ending in a slash. */
+  base: string;
+  /** The page being shown, counted from 1. */
+  current: number;
+  total: number;
+  /** Names the navigation for screen readers ("News pages"). */
+  label: string;
+}
+const { base, current, total, label } = Astro.props;
+const href = (page: number) => pageHref(base, page);
+---
+{total > 1 && <nav class="pagination" aria-label={label}>
+  <div class="pagination-edge">{current > 1 && <Button href={href(current - 1)} rel="prev" icon="back">Previous</Button>}</div>
+  <ol class="pagination-pages">
+    {pageNumbers(current, total).map(page => page === null
+      ? <li class="pagination-gap" aria-hidden="true">…</li>
+      : <li><a href={href(page)} aria-current={page === current ? 'page' : undefined} aria-label={`Page ${page}`}>{page}</a></li>)}
+  </ol>
+  <p class="pagination-status">Page {current} of {total}</p>
+  <div class="pagination-edge pagination-next">{current < total && <Button href={href(current + 1)} rel="next" iconEnd="arrow">Next</Button>}</div>
+</nav>}
+<style>
+  .pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-sm); width: 100%; max-width: var(--width-article); margin-inline: auto; }
+  .pagination-next { display: flex; justify-content: flex-end; }
+  .pagination-pages { display: none; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .pagination-pages a {
+    display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding-inline: var(--space-xs);
+    border-radius: var(--radius-pill); color: var(--color-primary-ink); font-weight: var(--weight-bold); text-decoration-line: none;
+    transition: background-color var(--motion-quick) var(--ease-out), color var(--motion-quick) var(--ease-out);
+  }
+  .pagination-pages a:hover { background: var(--color-primary-soft); }
+  .pagination-pages a[aria-current='page'] { background: var(--color-primary); color: var(--color-surface); }
+  .pagination-gap { min-width: 1.5rem; color: var(--color-text-muted); text-align: center; }
+  .pagination-status { margin: 0; color: var(--color-text-muted); font-size: var(--fluid-label); white-space: nowrap; }
+  @media (min-width: 48rem) {
+    .pagination-pages { display: flex; }
+    .pagination-status { display: none; }
+  }
+</style>

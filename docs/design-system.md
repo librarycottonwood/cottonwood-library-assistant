@@ -190,8 +190,10 @@ Import from `src/components/site/` (BaseLayout from `src/layouts/`). Each compon
 | [LinkCard](#linkcard) | A quiet topic card with a title, short description and optional icon. |
 | [MapCard](#mapcard) | The library on a map, with the address and phone number as pills on its top edge (Figma "Find us"). The map loads when it scrolls into view; without it (no network, no WebGL) the address and a directions link show instead. |
 | [MenuToggle](#menutoggle) | Shared animated open and close control for HeaderMenu. |
+| [NewsletterIssues](#newsletterissues) | Newsletter issues as cover cards, three across: the cover opens the PDF; under it, Download PDF and the Word version (accessible) when the issue has one. |
 | [PageNavigation](#pagenavigation) | Previous and next cards using the same surface as topic cards. |
 | [PageTitle](#pagetitle) | The page's opening title (h1), optional topic artwork, breadcrumbs, and one muted supporting line such as an event's date. Illustrated index titles put the artwork on the right on desktop and above the title on phones. |
+| [Pagination](#pagination) | Previous and Next buttons with the page numbers between them, for a list split into pages. Phones show "Page 2 of 5" in place of the numbers. Renders nothing when the list fits on one page. |
 | [Panel](#panel) | A quiet surface for text, examples and service information. |
 | [PhotoScatter](#photoscatter) | Centered copy among six tilted, overlapping photos of different sizes, placed unevenly: a wide cluster on one side and a looser, taller drift on the other on desktop, and only the start cluster, above the copy, on phones and tablets. |
 | [PostList](#postlist) | News posts as rows: photo on the left; date, title, summary and "Read more" on the right (Figma "Latest News"). Shows the newest few; "Load more news" reveals the rest (all show without JavaScript). |
@@ -721,6 +723,21 @@ interface Props { viewport?: 'site' | 'reading'; }
 <MenuToggle viewport="reading" />
 ```
 
+### NewsletterIssues
+
+`src/components/site/NewsletterIssues.astro` — Newsletter issues as cover cards, three across: the cover opens the PDF; under it, Download PDF and the Word version (accessible) when the issue has one.
+
+- **Use for:** The newsletter archive pages. Pass one page of issues from src/content/newsletter-issues.ts.
+- **Don't use for:** Promoting just the current issue elsewhere (use NewsletterNote), or news posts (use PostList).
+
+```ts
+interface Props { issues: LibraryNewsletter[]; }
+```
+
+```astro
+<NewsletterIssues issues={pageItems(issues, 1)} />
+```
+
 ### PageNavigation
 
 `src/components/site/PageNavigation.astro` — Previous and next cards using the same surface as topic cards.
@@ -762,6 +779,29 @@ interface Props {
 <PageTitle title={event.title} trail={[{ label: 'Events & News', href: '/events/' }]}>
   <time datetime={event.startsAt}>{date}</time>
 </PageTitle>
+```
+
+### Pagination
+
+`src/components/site/Pagination.astro` — Previous and Next buttons with the page numbers between them, for a list split into pages. Phones show "Page 2 of 5" in place of the numbers. Renders nothing when the list fits on one page.
+
+- **Use for:** Under a long list that is split into pages: news, newsletters, upcoming events. Work out the pages with src/content/pagination.mjs.
+- **Don't use for:** Moving between lessons or articles (use PageNavigation), or a list short enough to show whole.
+
+```ts
+interface Props {
+  /** Address of the list's first page, ending in a slash. */
+  base: string;
+  /** The page being shown, counted from 1. */
+  current: number;
+  total: number;
+  /** Names the navigation for screen readers ("News pages"). */
+  label: string;
+}
+```
+
+```astro
+<Pagination base="/news/" current={2} total={4} label="News pages" />
 ```
 
 ### Panel

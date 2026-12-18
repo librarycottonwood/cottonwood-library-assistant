@@ -1,0 +1,27 @@
+---
+// Older newsletter issues, twelve to a page: /newsletter/page/2/ and on. Page 1 is newsletter/index.astro.
+// Built only from src/components/site.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NewsletterIssues from '../../../components/site/NewsletterIssues.astro';
+import PageTitle from '../../../components/site/PageTitle.astro';
+import Pagination from '../../../components/site/Pagination.astro';
+import Section from '../../../components/site/Section.astro';
+import { mainNavigation } from '../../../components/site/navigation';
+import { orderedIssues } from '../../../content/newsletter-issues';
+import { laterPages, pageCount, pageItems } from '../../../content/pagination.mjs';
+export async function getStaticPaths() {
+  return laterPages((await orderedIssues()).issues.length);
+}
+interface Props { page: number; }
+const { page } = Astro.props;
+const { issues } = await orderedIssues();
+const total = pageCount(issues.length);
+const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
+---
+<BaseLayout title={`Library newsletter, page ${page} | Cottonwood Community Library`} description={`Earlier issues of the Cottonwood Community Library newsletter, page ${page} of ${total}.`}>
+  <PageTitle title="Newsletter" trail={[eventsLink]} illustration="books">Page {page} of {total}</PageTitle>
+  <Section>
+    <NewsletterIssues issues={pageItems(issues, page)} />
+    <Pagination base="/newsletter/" current={page} total={total} label="Newsletter pages" />
+  </Section>
+</BaseLayout>

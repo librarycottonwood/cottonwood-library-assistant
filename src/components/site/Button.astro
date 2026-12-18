@@ -61,6 +61,7 @@ const Tag = href ? 'a' : 'button';
   .button:active { scale: 0.97; }
   @media (hover: hover) {
     .button:hover :global(.icon-arrow) { transform: translateX(0.2em); }
+    .button:hover :global(.icon-back) { transform: translateX(-0.2em); }
     .button:hover :global(.icon-external) { transform: translate(0.15em, -0.15em); }
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
