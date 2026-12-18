@@ -14,7 +14,7 @@ test('lists split into pages of twelve, and an empty list still has one page', (
 test('page 1 keeps the list address; later pages add page/<n>/', () => {
   assert.equal(pageHref('/news/', 1), '/news/');
   assert.equal(pageHref('/news/', 2), '/news/page/2/');
-  assert.equal(pageHref('/events/upcoming/', 3), '/events/upcoming/page/3/');
+  assert.equal(pageHref('/events/upcoming/all/', 3), '/events/upcoming/all/page/3/');
   assert.throws(() => pageHref('/news', 2), /must end with a slash/);
 });
 

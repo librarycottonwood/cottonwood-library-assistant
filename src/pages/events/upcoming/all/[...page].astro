@@ -1,17 +1,17 @@
 ---
-// Every upcoming event in date order, twelve to a page: /events/upcoming/, then /events/upcoming/page/2/ and on.
+// Every upcoming event in date order, twelve to a page: /events/upcoming/all/, then /events/upcoming/all/page/2/ and on.
 // Built only when Events & News has more upcoming events than it shows (the next one plus nine cards); otherwise that
 // page lists them all and this address doesn't exist. Built only from src/components/site; events come from Sanity.
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import EventCards from '../../../components/site/EventCards.astro';
-import PageTitle from '../../../components/site/PageTitle.astro';
-import Pagination from '../../../components/site/Pagination.astro';
-import Section from '../../../components/site/Section.astro';
-import { mainNavigation } from '../../../components/site/navigation';
-import { EVENTS_PAGE_CARDS, upcomingEvents } from '../../../content/feeds';
-import { PAGE_SIZE, pageCount, pageItems } from '../../../content/pagination.mjs';
-import { contentRepository } from '../../../content/repository';
-import { eventPhoto } from '../../_photos';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EventCards from '../../../../components/site/EventCards.astro';
+import PageTitle from '../../../../components/site/PageTitle.astro';
+import Pagination from '../../../../components/site/Pagination.astro';
+import Section from '../../../../components/site/Section.astro';
+import { mainNavigation } from '../../../../components/site/navigation';
+import { EVENTS_PAGE_CARDS, upcomingEvents } from '../../../../content/feeds';
+import { PAGE_SIZE, pageCount, pageItems } from '../../../../content/pagination.mjs';
+import { contentRepository } from '../../../../content/repository';
+import { eventPhoto } from '../../../_photos';
 export async function getStaticPaths() {
   const count = upcomingEvents(await contentRepository.getEvents()).length;
   if (count <= EVENTS_PAGE_CARDS + 1) return [];
@@ -31,6 +31,6 @@ const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
   <PageTitle title="Upcoming events" trail={[eventsLink]}>{page > 1 && <>Page {page} of {total}</>}</PageTitle>
   <Section>
     <EventCards events={shown} programs={programs} fill={false} limit={PAGE_SIZE} emptyMessage="These events have ended." />
-    <Pagination base="/events/upcoming/" current={page} total={total} label="Upcoming event pages" />
+    <Pagination base="/events/upcoming/all/" current={page} total={total} label="Upcoming event pages" />
   </Section>
 </BaseLayout>
