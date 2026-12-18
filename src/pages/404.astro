@@ -1,25 +1,12 @@
 ---
-// Page not found: the same opening as the other main pages (title beside a crayon scene), then the ways in that the
-// homepage offers (the catalog and the most common tasks) and a way home. Built only from src/components/site.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/site/Button.astro';
-import CatalogSearch from '../components/site/CatalogSearch.astro';
-import PageTitle from '../components/site/PageTitle.astro';
-import QuickLinks from '../components/site/QuickLinks.astro';
+import Heading from '../components/site/Heading.astro';
 import Section from '../components/site/Section.astro';
-import { contentRepository } from '../content/repository';
-const { library } = await contentRepository.getHome();
 ---
-<BaseLayout title="Page not found | Cottonwood Community Library" description="That page isn’t on the Cottonwood Community Library website. Find hours, books and events from here." noindex>
-  <PageTitle title="This page isn’t on the shelf" illustration="books">The link may be old, or the page may have moved. Try one of these instead.</PageTitle>
-  <Section>
-    <CatalogSearch href={library.catalogUrl} />
-    <QuickLinks label="Library pages" items={[
-      { title: 'Hours & directions', href: '/visit/', icon: 'clock' },
-      { title: 'Events & news', href: '/events/', icon: 'calendar' },
-      { title: 'Services', href: '/services/', icon: 'computer' },
-      { title: 'Support Us', href: '/donate/', icon: 'heart' },
-    ]} />
-    <Button href="/" variant="primary" iconEnd="arrow">Go to the homepage</Button>
+<BaseLayout title="Page not found | Cottonwood Community Library" description="This page could not be found. Return to the Cottonwood Community Library homepage." noindex>
+  <Section width="text" gap="md" headingId="page-not-found">
+    <Heading level={1} size="display" id="page-not-found">Page not found</Heading>
+    <Button href="/" variant="primary">Back to the homepage</Button>
   </Section>
 </BaseLayout>

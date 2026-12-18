@@ -383,7 +383,7 @@ interface Props {
 
 `src/components/site/CatalogSearch.astro` — A wide search-style bar that opens the library catalog in one click. It is a link, not a form: the catalog cannot take a search from another website.
 
-- **Use for:** Once on the homepage, centered right below the hero, so people looking for a book find the catalog first; also on the page-not-found page.
+- **Use for:** Once on the homepage, centered right below the hero, so people looking for a book find the catalog first.
 - **Don't use for:** Searching this website (use SearchDialog), or a second catalog bar on the same page.
 
 ```ts
@@ -891,7 +891,7 @@ interface Props {
 
 `src/components/site/QuickLinks.astro` — Three or four top tasks, each a large two-tone line icon (deep indigo outline, pale indigo or green fill, alternating) over a bold label, like the task rows on Sacramento and Austin library homepages. Four across on tablets and desktops, two across on phones.
 
-- **Use for:** Once on the homepage, below the catalog bar, for the most common reasons people visit: borrowing, hours, events, computers. The page-not-found page repeats it under its own catalog bar.
+- **Use for:** Once on the homepage, below the catalog bar, for the most common reasons people visit: borrowing, hours, events, computers.
 - **Don't use for:** Long descriptions (use Card or LinkCard), more than four links, or tasks that do not have a page yet.
 
 ```ts
