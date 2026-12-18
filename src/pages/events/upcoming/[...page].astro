@@ -1,0 +1,36 @@
+---
+// Every upcoming event in date order, twelve to a page: /events/upcoming/, then /events/upcoming/page/2/ and on.
+// Built only when Events & News has more upcoming events than it shows (the next one plus nine cards); otherwise that
+// page lists them all and this address doesn't exist. Built only from src/components/site; events come from Sanity.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EventCards from '../../../components/site/EventCards.astro';
+import PageTitle from '../../../components/site/PageTitle.astro';
+import Pagination from '../../../components/site/Pagination.astro';
+import Section from '../../../components/site/Section.astro';
+import { mainNavigation } from '../../../components/site/navigation';
+import { EVENTS_PAGE_CARDS, upcomingEvents } from '../../../content/feeds';
+import { PAGE_SIZE, pageCount, pageItems } from '../../../content/pagination.mjs';
+import { contentRepository } from '../../../content/repository';
+import { eventPhoto } from '../../_photos';
+export async function getStaticPaths() {
+  const count = upcomingEvents(await contentRepository.getEvents()).length;
+  if (count <= EVENTS_PAGE_CARDS + 1) return [];
+  return Array.from({ length: pageCount(count) }, (_, index) => ({ params: { page: index ? `page/${index + 1}` : undefined }, props: { page: index + 1 } }));
+}
+interface Props { page: number; }
+const { page } = Astro.props;
+const [{ programs }, allEvents] = await Promise.all([contentRepository.getHome(), contentRepository.getEvents()]);
+const events = upcomingEvents(allEvents);
+const total = pageCount(events.length);
+const shown = pageItems(events, page).map(event => ({ ...event, image: eventPhoto(event, programs) }));
+const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
+---
+<BaseLayout
+  title={page === 1 ? 'Upcoming events | Cottonwood Community Library' : `Upcoming events, page ${page} | Cottonwood Community Library`}
+  description={page === 1 ? 'Every upcoming event at the Cottonwood Community Library, in date order.' : `Upcoming events at the Cottonwood Community Library, page ${page} of ${total}.`}>
+  <PageTitle title="Upcoming events" trail={[eventsLink]}>{page > 1 && <>Page {page} of {total}</>}</PageTitle>
+  <Section>
+    <EventCards events={shown} programs={programs} fill={false} limit={PAGE_SIZE} emptyMessage="These events have ended." />
+    <Pagination base="/events/upcoming/" current={page} total={total} label="Upcoming event pages" />
+  </Section>
+</BaseLayout>

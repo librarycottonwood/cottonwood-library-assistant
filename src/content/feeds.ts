@@ -12,6 +12,9 @@ export function upcomingEvents(events: LibraryEvent[], now = Date.now()): Librar
   }).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
 }
 
+/** Event cards Events & News shows under its featured event; more upcoming events than that get /events/upcoming/. */
+export const EVENTS_PAGE_CARDS = 9;
+
 export function newestPosts(posts: LibraryPost[]): LibraryPost[] {
   return [...posts].sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }

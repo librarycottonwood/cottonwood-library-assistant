@@ -1,20 +1,25 @@
 ---
-// All news posts, newest first: library news written in Sanity and links to articles about the library elsewhere
-// (a post with an external link goes straight to that article). Built only from src/components/site.
+// All news posts, newest first, twelve to a page (later pages: news/page/[page].astro). Photos are picked across the
+// whole list, so each post keeps the same photo everywhere. Library news is written in Sanity; a post with an external
+// link goes straight to that article. Built only from src/components/site.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTitle from '../../components/site/PageTitle.astro';
+import Pagination from '../../components/site/Pagination.astro';
 import PostList from '../../components/site/PostList.astro';
 import Section from '../../components/site/Section.astro';
 import Text from '../../components/site/Text.astro';
 import { mainNavigation } from '../../components/site/navigation';
+import { newestPosts } from '../../content/feeds';
+import { PAGE_SIZE, pageCount, pageItems } from '../../content/pagination.mjs';
 import { contentRepository } from '../../content/repository';
 import { postsWithPhotos } from '../_photos';
-const posts = await contentRepository.getPosts();
+const posts = newestPosts(await contentRepository.getPosts());
 const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
 ---
 <BaseLayout title="News | Cottonwood Community Library" description="News from the Cottonwood Community Library, and stories about the library from around the community.">
   <PageTitle title="News" trail={[eventsLink]} illustration="reading" />
   <Section>
-    {posts.length > 0 ? <PostList posts={postsWithPhotos(posts)} initial={12} headingLevel={2} /> : <Text tone="muted">No news has been posted yet.</Text>}
+    {posts.length > 0 ? <PostList posts={pageItems(postsWithPhotos(posts), 1)} initial={PAGE_SIZE} headingLevel={2} /> : <Text tone="muted">No news has been posted yet.</Text>}
+    <Pagination base="/news/" current={1} total={pageCount(posts.length)} label="News pages" />
   </Section>
 </BaseLayout>

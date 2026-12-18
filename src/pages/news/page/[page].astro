@@ -1,0 +1,28 @@
+---
+// Older news, twelve posts to a page: /news/page/2/ and on. Page 1 is news/index.astro. Built only from src/components/site.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTitle from '../../../components/site/PageTitle.astro';
+import Pagination from '../../../components/site/Pagination.astro';
+import PostList from '../../../components/site/PostList.astro';
+import Section from '../../../components/site/Section.astro';
+import { mainNavigation } from '../../../components/site/navigation';
+import { newestPosts } from '../../../content/feeds';
+import { PAGE_SIZE, laterPages, pageCount, pageItems } from '../../../content/pagination.mjs';
+import { contentRepository } from '../../../content/repository';
+import { postsWithPhotos } from '../../_photos';
+export async function getStaticPaths() {
+  return laterPages((await contentRepository.getPosts()).length);
+}
+interface Props { page: number; }
+const { page } = Astro.props;
+const posts = newestPosts(await contentRepository.getPosts());
+const total = pageCount(posts.length);
+const eventsLink = mainNavigation.find(link => link.href === '/events/')!;
+---
+<BaseLayout title={`News, page ${page} | Cottonwood Community Library`} description={`Older news from the Cottonwood Community Library, page ${page} of ${total}.`}>
+  <PageTitle title="News" trail={[eventsLink]} illustration="reading">Page {page} of {total}</PageTitle>
+  <Section>
+    <PostList posts={pageItems(postsWithPhotos(posts), page)} initial={PAGE_SIZE} headingLevel={2} eager={false} />
+    <Pagination base="/news/" current={page} total={total} label="News pages" />
+  </Section>
+</BaseLayout>
